@@ -1,0 +1,104 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모두의 프렌젤연습 · 시안</title><style>
+:root{font-family:system-ui,'Malgun Gothic',sans-serif;background:#071b27;color:#edf6f4;--bg:#071b27;--card:#102b37;--ink:#edf6f4;--muted:#b8cbd0;--line:#557b87;--air:#76d5ca;--accent:#c6e89c;--tissue:#315969}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:760px;margin:auto;padding:28px 18px 80px}h1{font-size:32px;line-height:1.2;margin:8px 0 12px}h2{font-size:23px;margin:36px 0 12px}p{line-height:1.65;color:var(--muted);font-size:16px}.eyebrow{color:var(--accent);font-size:14px;font-weight:700;letter-spacing:.1em}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin:16px 0}.controls{display:flex;flex-wrap:wrap;gap:8px}.controls button{min-height:48px;border-radius:100px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:16px}.controls button.active{background:var(--accent);color:#112619;border-color:var(--accent);font-weight:700}.figure{width:100%;height:auto;background:#0a2230;border-radius:20px}.body{fill:var(--tissue);stroke:#8cb9bc;stroke-width:3}.cavity{fill:#092630;stroke:var(--air);stroke-width:2}.hard{fill:none;stroke:#d4dbcc;stroke-width:7;stroke-linecap:round}.soft{fill:none;stroke:#e6bfa9;stroke-width:9;stroke-linecap:round;transform-origin:211px 168px;transition:transform .7s}.tongue{fill:#b17e83;stroke:#e5adb0;stroke-width:2;transition:transform .7s}.tube{stroke:#f1d29a;stroke-width:3;stroke-dasharray:5 4;fill:none}.air{fill:none;stroke:var(--air);stroke-width:4;stroke-linecap:round;stroke-dasharray:8 7}.closed{stroke:#ffce9a;stroke-width:7;stroke-linecap:round}.leader{stroke:#a9c5ca;stroke-width:1.5;fill:none}.figure text{fill:#edf6f4;font-size:13px;font-family:system-ui,'Malgun Gothic',sans-serif}.figure .small{font-size:11px;fill:#b8cbd0}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px;line-height:1.4;margin-top:14px}.legend span{border-bottom:1px solid var(--line);padding:5px 0}.note{font-size:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.swatch{min-height:150px;border-radius:18px;padding:18px;border:1px solid}.swatch b{display:block;font-size:22px;margin:5px 0}.swatch.a{background:#071b27;color:#edf6f4;border-color:#557b87}.swatch.b{background:#10212f;color:#fff5e6;border-color:#7d8994}.swatch small{font-size:14px}.flow{display:flex;flex-wrap:wrap;gap:8px}.flow span{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:15px}.light{--bg:#f1f6f3;--card:#fff;--ink:#18313c;--muted:#375760;--line:#8aa6ad;--air:#087f7b;--accent:#285d35;--tissue:#bad1d0}.light .figure{background:#e5f0ee}.light .cavity{fill:#d5e9e7}.light .figure text{fill:#18313c}.light .figure .small{fill:#375760}.light .controls button.active{color:white}.light .body{stroke:#38626a}.light .hard{stroke:#6e7869}.light .soft{stroke:#a86454}.light .tongue{fill:#cb9291;stroke:#8f5759}@media(max-width:500px){.two{grid-template-columns:1fr}.legend{grid-template-columns:1fr 1fr}main{padding:20px 14px 70px}}
+.design-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.design-option{min-width:0}.option-heading{display:grid;gap:4px;margin:10px 0}.option-heading span{font-size:14px;color:var(--accent);font-weight:700}.option-heading strong{font-size:18px}.design-option p{font-size:15px}.phone{aspect-ratio:360/690;border-radius:34px;border:1px solid;position:relative;padding:25px 20px 18px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 18px 40px #0005}.phone-a{background:radial-gradient(circle at 50% 47%,#123f4b 0,#0a2636 45%,#061722 90%);color:#ecf8f4;border-color:#4e8190;--phone-accent:#81ded0;--phone-muted:#b8d3d7;--ring:#277185}.phone-b{background:radial-gradient(circle at 50% 48%,#393f41 0,#202b32 44%,#111d27 90%);color:#fff4e4;border-color:#8d897d;--phone-accent:#f0cfa4;--phone-muted:#dfd0c0;--ring:#8b7665}.phone-top{width:100%;display:flex;justify-content:space-between;align-items:center;color:var(--phone-muted);font-size:12px}.phone-top span:last-child{font-size:24px;line-height:10px}.phone-kicker{margin-top:42px;color:var(--phone-accent);font-weight:700;font-size:14px}.breath-orbit{width:61%;aspect-ratio:1;border:2px solid var(--ring);border-radius:50%;margin-top:25px;display:grid;place-items:center;box-shadow:0 0 0 18px color-mix(in srgb,var(--ring) 25%,transparent),0 0 0 40px color-mix(in srgb,var(--ring) 10%,transparent)}.orbit-inner{display:grid;gap:4px}.orbit-inner span{font-size:13px;color:var(--phone-muted)}.orbit-inner strong{font-size:28px}.countdown{font-size:clamp(44px,7vw,66px);font-weight:750;letter-spacing:-.05em;line-height:1;margin-top:34px;font-variant-numeric:tabular-nums}.phone-next{font-size:13px;color:var(--phone-muted);margin-top:13px}.phone-action{width:100%;min-height:58px;border:1px solid var(--phone-accent);border-radius:18px;color:var(--phone-accent);display:grid;place-items:center;margin-top:auto;font-size:15px;font-weight:700}.phone-foot{font-size:12px;color:var(--phone-muted);margin-top:13px}@media(max-width:620px){.design-compare{grid-template-columns:1fr}.phone{max-width:360px;margin:auto;aspect-ratio:360/640}.design-option{max-width:390px;margin:auto}}</style></head><body><main><div class="eyebrow">새 단면도 적용 · 2차 시안</div><h1>모두의 프렌젤연습</h1><p>깊고 고요한 바다를 바탕으로, 몸 안의 작은 움직임을 알아보기 쉽게 그립니다. 새로 그린 단면도에서 상태별 공기 길과 막히는 지점을 확인할 수 있습니다.</p><section class="card"><div class="controls" id="scene-buttons"><button data-scene="base" class="active">전체 구조</button><button data-scene="glottis">성문 닫힘</button><button data-scene="palate">연구개 올라감</button><button data-scene="tongue">혀뿌리 올림</button></div><svg id="anatomy" class="figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" aria-labelledby="title desc">
+<title id="title">프렌젤 연습을 위한 머리와 목의 옆 단면도 초안</title><desc id="desc">얼굴은 왼쪽을 향한다. 코안, 입안, 혀, 인두, 후두와 기관, 식도를 구분하고 귀는 별도 도식으로 표시한다.</desc>
+<defs><style>
+.skin{fill:#52777e;stroke:#a7c7bd;stroke-width:3}.bone{fill:#d3c8ad;stroke:#f0e5cb;stroke-width:2}.nose{fill:#164453;stroke:#7ed4c8;stroke-width:2}.mouth{fill:#173a48;stroke:#79cabe;stroke-width:2}.pharynx{fill:#12313e;stroke:#9bced0;stroke-width:2}.tongue{fill:#bf7d7e;stroke:#f1b2ac;stroke-width:3}.soft{fill:#dcae94;stroke:#f1c9b0;stroke-width:2}.organ{fill:#83a9a8;stroke:#d1e4d9;stroke-width:2}.airway{fill:#1a4a58;stroke:#8fd1ce;stroke-width:2}.foodway{fill:#605460;stroke:#c8aab2;stroke-width:2}.leader{fill:none;stroke:#adcbd0;stroke-width:1.5}.ear{fill:none;stroke:#f0cc9e;stroke-width:3}.tube{fill:none;stroke:#f0cc9e;stroke-width:3;stroke-dasharray:5 4}.tag circle{fill:#09232e;stroke:#e9f3e8;stroke-width:1.5}.tag text{fill:#fff;font:bold 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.airflow{fill:none;stroke:#79ded0;stroke-width:5;stroke-dasharray:8 7;stroke-linecap:round}.seal{stroke:#ffd28d;stroke-width:7;stroke-linecap:round}#tongue-root,#soft-up,#glottis-closed,#airflow{display:none}
+.light .skin{fill:#bdd3d0;stroke:#426b70}.light .nose,.light .mouth,.light .pharynx,.light .airway{fill:#e0f0ee;stroke:#087b78}.light .foodway{fill:#e4dbe0;stroke:#896773}.light .tag circle{fill:#173a48}.light .ear,.light .tube{stroke:#8e623c}
+</style><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#79ded0"/></marker></defs>
+<!-- Outer profile and neck. The brow, nose, lips and chin are distinct silhouettes. -->
+<path class="skin" d="M213 29 C151 24 99 61 77 112 L71 139 L49 161 L66 176 Q68 183 60 188 C53 193 50 198 57 200 Q61 201 66 202 C58 204 51 207 56 213 C60 218 69 217 72 225 C58 243 64 267 78 276 Q89 290 112 301 C151 316 193 303 215 328 C228 343 225 358 225 382 L225 544 L348 544 L344 362 C351 320 360 251 344 193 C334 97 282 38 213 29Z"/>
+<!-- Cranial base and hard palate frame -->
+<path class="bone" d="M104 100 Q169 63 246 96 Q274 110 280 147 L258 154 Q220 134 177 137 L109 138Z"/>
+<path class="nose" d="M73 159 Q106 130 156 137 L244 145 Q270 151 278 174 L277 201 L252 210 Q238 186 207 185 L111 186 L78 180Z"/>
+<path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="#5a9d9d" stroke-width="4" stroke-linecap="round"/>
+<!-- Hard palate is a firm horizontal partition; the posterior soft palate is separate. -->
+<path class="bone" d="M91 188 Q165 186 220 185 L230 194 Q156 199 92 199Z"/>
+<path class="mouth" d="M76 219 Q122 205 196 203 L234 205 Q256 220 261 253 L256 313 Q227 318 199 303 L119 292 Q82 272 76 250Z"/>
+<path class="soft" id="soft-neutral" d="M229 190 Q254 193 271 211 Q279 224 275 239 Q272 246 267 240 Q263 231 257 228 Q244 213 229 206Z"/>
+
+<path class="tongue" id="tongue-rest" d="M85 261 Q112 229 156 230 Q208 226 229 249 Q242 263 246 286 Q249 306 264 327 Q238 327 224 314 Q199 298 170 302 Q119 305 87 284Z"/>
+<g id="tongue-root">
+ <path class="tongue" d="M85 261 Q112 229 156 230 Q210 218 233 233 Q257 244 269 269 Q285 287 291 306 Q268 316 247 299 Q229 286 199 289 Q129 304 87 284Z"/>
+ <g id="root-detail" aria-label="혀뿌리 올림 확대도. 점선은 올리기 전 위치">
+  <path d="M156 347 L232 296" stroke="#ffd28d" stroke-width="2"/>
+  <rect x="20" y="347" width="180" height="174" rx="26" fill="#12313e" stroke="#ffd28d" stroke-width="2"/>
+  <path d="M39 398 Q86 366 121 379 Q153 391 179 444 Q144 458 114 438 Q80 423 39 439Z" fill="#bf7d7e"/>
+  <path d="M39 398 Q86 366 121 379 Q153 391 179 444" fill="none" stroke="#ffd28d" stroke-width="5" stroke-linecap="round"/>
+  <path d="M39 407 Q100 396 122 425 Q137 442 141 463" fill="none" stroke="#12313e" stroke-width="5"/>
+  <path d="M39 407 Q100 396 122 425 Q137 442 141 463" fill="none" stroke="#edf6f4" stroke-width="3" stroke-dasharray="6 5"/>
+  <path d="M114 412 L123 389 L111 394 M123 389 L128 401" fill="none" stroke="#12313e" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <text x="110" y="500" text-anchor="middle" style="fill:#ffd28d;font-size:23px;font-weight:700">혀뿌리 올림</text>
+ </g>
+</g>
+<!-- Nasopharynx and oropharynx share a posterior vertical space. -->
+<path class="pharynx" d="M279 169 Q302 174 309 195 L311 278 Q307 313 298 348 L277 357 Q276 316 269 287 Q282 267 282 248 Q292 219 279 205Z"/>
+<!-- Epiglottis lies above the glottis, beside the tongue root. -->
+<path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+<!-- The laryngeal air path is anterior (left); the esophagus is posterior (right). -->
+<path class="organ" d="M265 345 Q277 332 294 341 L313 366 L310 420 L274 420 L258 382Z"/>
+<path class="airway" d="M272 389 L297 389 L307 540 L277 540Z"/>
+<path class="foodway" d="M319 365 Q334 356 344 373 L341 540 L313 540 L315 417Z"/>
+<path fill="#173a48" d="M273 359 Q287 355 303 359 L297 389 H272Z"/>
+<g id="glottis-open">
+ <path d="M268 370 L279 374 M297 374 L306 370" fill="none" stroke="#f2c6aa" stroke-linecap="round" stroke-width="7"/>
+ <path d="M253 375 H265" stroke="#edf6f4" stroke-width="2"/>
+</g>
+<g id="glottis-closed" aria-label="성문 닫힘, 양쪽 성대가 맞닿은 모습">
+ <path class="glottis-inset" d="M198 422 L234 422 L274 391" fill="none" stroke="#ffd28d" stroke-width="2.5"/>
+ <circle cx="287" cy="374" r="21" fill="#12313e" stroke="#ffd28d" stroke-width="3"/>
+ <path d="M270 373 H304" stroke="#ffd28d" stroke-width="9" stroke-linecap="round"/>
+ <path d="M287 369 V377" stroke="#975126" stroke-width="2"/>
+ <g class="glottis-inset">
+ <rect x="20" y="347" width="180" height="174" rx="26" fill="#12313e" stroke="#ffd28d" stroke-width="2"/>
+ <g transform="translate(110 419)">
+  <ellipse rx="34" ry="47" fill="#082430" stroke="#64838a" stroke-width="2"/>
+  <path d="M0 -40 C-35 -20 -34 30 0 38 C34 30 35 -20 0 -40Z" fill="#ffd28d"/>
+  <path d="M0 -37 V36" stroke="#975126" stroke-width="2"/>
+  <path d="M-72 0 H-39 L-49 -10 M-39 0 L-49 10 M72 0 H39 L49 -10 M39 0 L49 10" fill="none" stroke="#ffd28d" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+ </g>
+ <text x="110" y="501" text-anchor="middle" style="fill:#ffd28d;font-size:24px;font-weight:700">성문 닫힘</text>
+ </g>
+</g>
+<path d="M173 267 Q233 270 272 248 Q298 228 287 192 Q305 165 343 157" class="airflow" marker-end="url(#arr)" id="airflow"/>
+<!-- The auditory tube opening is on the lateral nasopharyngeal wall: symbol only. -->
+<circle cx="297" cy="187" r="5" fill="#f0cc9e"/><path class="tube" d="M298 187 Q336 167 351 137"/>
+<g transform="translate(361 117)"><circle r="35" fill="#0e3040" stroke="#f0cc9e" stroke-width="2"/><path class="ear" d="M-8 -21 Q15 -18 15 0 Q15 16 1 21 M-4 -17 Q6 -8 1 0 Q-5 9 -2 15 M17 -18 L17 20"/></g>
+<g id="soft-up" aria-label="연구개가 올라가 코 쪽 통로가 막힌 모습">
+ <path d="M125 347 V335 Q125 325 136 317 L254 219" fill="none" stroke="#ffd28d" stroke-width="2.5"/>
+ <path d="M229 185 C259 186 280 203 309 201 L309 213 Q295 214 292 220 Q287 226 283 218 C271 207 250 201 229 199Z" fill="#ffd28d" stroke="#fff0d3" stroke-width="2"/>
+ <path d="M309 201 V213" stroke="#975126" stroke-width="4" stroke-linecap="round"/>
+ <path d="M268 239 V216 L260 224 M268 216 L276 224" fill="none" stroke="#ffd28d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="20" y="347" width="180" height="174" rx="26" fill="#12313e" stroke="#ffd28d" stroke-width="2"/>
+ <g transform="translate(36 362)">
+  <path d="M4 32 H44 V46 H4 M133 4 Q142 48 134 101 H148 V4Z" fill="#83a9a8"/>
+  <path d="M44 42 Q87 47 98 95" fill="none" stroke="#b8cbd0" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 8"/>
+  <path d="M44 32 C80 30 100 13 137 19 V38 Q124 38 119 45 Q114 51 109 43 Q99 34 83 40 Q66 46 44 46Z" fill="#ffd28d" stroke="#fff0d3" stroke-width="2"/>
+  <path d="M137 19 V38" stroke="#975126" stroke-width="4" stroke-linecap="round"/>
+  <path d="M115 91 Q126 77 121 55 L113 67 M121 55 L131 64" fill="none" stroke="#ffd28d" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+ </g>
+ <text x="110" y="500" text-anchor="middle" style="fill:#ffd28d;font-size:23px;font-weight:700">연구개 올라감</text>
+</g>
+<!-- Number pins; full text labels are DOM text below the illustration, never paths. -->
+<g class="tag"><g transform="translate(155 165)"><circle r="12"/><text>1</text></g><g transform="translate(164 194)"><circle r="12"/><text>2</text></g><g transform="translate(238 210)"><circle r="12"/><text>3</text></g><g transform="translate(133 219)"><circle r="12"/><text>4</text></g><g transform="translate(174 267)"><circle r="12"/><text>5</text></g><g transform="translate(294 258)"><circle r="12"/><text>6</text></g><g transform="translate(297 187)"><circle r="12"/><text>7</text></g><g transform="translate(260 318)"><circle r="12"/><text>8</text></g><g transform="translate(241 375)"><circle r="12"/><text>9</text></g><g transform="translate(286 470)"><circle r="12"/><text>10</text></g><g transform="translate(327 470)"><circle r="12"/><text>11</text></g><g transform="translate(262 353)"><circle r="12"/><text>12</text></g><g transform="translate(362 100)"><circle r="12"/><text>13</text></g></g>
+</svg>
+
+
+
+
+
+<div class="legend"><span>1 코안(비강)</span><span>2 단단한 입천장(경구개)</span><span>3 말랑한 입천장(연구개)·목젖</span><span>4 입안(구강)</span><span>5 혀 앞·가운데·뿌리</span><span>6 목 안쪽(인두)</span><span>7 귀로 가는 관 입구(이관 개구부)</span><span>8 후두개</span><span>9 성문(성대 사이)</span><span>10 숨길(기관)</span><span>11 음식길(식도)</span><span>12 목울대</span><span>13 고막·중이(별도 도식)</span></div><p class="note">* 이관 입구는 실제로 코 뒤 공간의 옆벽에 있습니다. 옆에서 자른 그림에는 위치를 알리는 점으로 나타냈습니다. 상태 변화는 이해를 돕기 위해 과장한 도식입니다.</p></section>
+<h2>디자인 방향 두 가지</h2><p>두 시안 모두 같은 숨참기 진행 상태입니다. 색과 질감만 달리해 실제 화면에서 비교할 수 있게 했습니다.</p><div class="design-compare"><article class="design-option"><div class="option-heading"><span>A · 깊은 해류</span><strong>차분하고 맑은 바다</strong></div><div class="phone phone-a"><div class="phone-top"><span>모두의 프렌젤연습</span><span>⋯</span></div><div class="phone-kicker">CO₂ 표 · 2 / 6회차</div><div class="breath-orbit"><div class="orbit-inner"><span>지금은</span><strong>참는 중</strong></div></div><div class="countdown">01:24</div><div class="phone-next">다음 구간 · 회복 호흡 02:00</div><div class="phone-action">화면을 눌러 수축 기록</div><div class="phone-foot">길게 눌러 중단</div></div><p>차가운 남색과 청록. 공기·호흡의 흐름을 가장 분명하게 보여 주는 방향.</p></article><article class="design-option"><div class="option-heading"><span>B · 밤의 모래</span><strong>잠들기 전 따뜻한 바다</strong></div><div class="phone phone-b"><div class="phone-top"><span>모두의 프렌젤연습</span><span>⋯</span></div><div class="phone-kicker">CO₂ 표 · 2 / 6회차</div><div class="breath-orbit"><div class="orbit-inner"><span>지금은</span><strong>참는 중</strong></div></div><div class="countdown">01:24</div><div class="phone-next">다음 구간 · 회복 호흡 02:00</div><div class="phone-action">화면을 눌러 수축 기록</div><div class="phone-foot">길게 눌러 중단</div></div><p>먹청색과 모래빛. 어두운 방에서 눈부심을 줄이고 몸의 감각에 집중하는 방향.</p></article></div><p>두 시안 모두 본문은 내장 Noto Sans KR, 큰 숫자는 같은 글꼴의 굵은 획을 제안합니다. 밝은 화면도 각 안의 색을 기준으로 별도로 만듭니다.</p>
+<h2>화면 구성</h2><div class="flow"><span>첫 실행 · 안전 확인 · 수준 선택</span><span>홈</span><span>프렌젤 0~7단계 · 거울</span><span>반복 연습</span><span>숨참기 종류 · 표 · 진행 · 결과</span><span>기록</span><span>설정</span><span>해부 장면 미리보기(개발용)</span></div><p>하단의 큰 탭은 홈·프렌젤·숨참기·기록으로 묶고, 설정은 홈 상단에 둡니다. 훈련 중에는 탭을 감추고 화면 전체를 터치 영역으로 씁니다.</p><button id="theme" style="min-height:48px;border-radius:14px;padding:0 20px;background:var(--accent);color:var(--bg);border:0;font-size:16px">밝은 화면 보기</button></main><script>
+const buttons=[...document.querySelectorAll("[data-scene]")];const diagram=document.getElementById("anatomy");buttons.forEach(b=>b.onclick=()=>{const s=b.classList.contains("active")&&b.dataset.scene!=="base"?"base":b.dataset.scene;buttons.forEach(x=>x.classList.toggle("active",x.dataset.scene===s));const d=diagram;if(!d)return;for(const id of ["soft-neutral","soft-up","tongue-rest","tongue-root","glottis-open","glottis-closed","airflow"])d.getElementById(id).style.display=({"soft-up":s==="palate","soft-neutral":s!=="palate","tongue-root":s==="tongue","tongue-rest":s!=="tongue","glottis-closed":s==="glottis","glottis-open":s!=="glottis","airflow":s==="tongue"}[id])?"inline":"none"});document.getElementById("theme").onclick=e=>{document.body.classList.toggle("light");diagram.classList.toggle("light",document.body.classList.contains("light"));e.target.textContent=document.body.classList.contains("light")?"어두운 화면 보기":"밝은 화면 보기"};</script></body></html>
+
+
+
+
+
+
+
+
+
+
+

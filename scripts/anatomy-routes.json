@@ -1,0 +1,179 @@
+{
+ "seed": "fixtures/sample-db.json",
+ "routes": [
+  {
+   "name": "overview",
+   "path": "/anatomy-preview?scene=overview",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "valsalva",
+   "path": "/anatomy-preview?scene=valsalva",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "frenzel",
+   "path": "/anatomy-preview?scene=frenzel",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "compare",
+   "path": "/anatomy-preview?scene=compare",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "depth",
+   "path": "/anatomy-preview?scene=depth",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "signals",
+   "path": "/anatomy-preview?scene=signals",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "glottis-open",
+   "path": "/anatomy-preview?scene=glottis-open",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "glottis-closed",
+   "path": "/anatomy-preview?scene=glottis-closed",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "palate-up",
+   "path": "/anatomy-preview?scene=palate-up",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "palate-neutral",
+   "path": "/anatomy-preview?scene=palate-neutral",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "palate-down",
+   "path": "/anatomy-preview?scene=palate-down",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "tongue-t",
+   "path": "/anatomy-preview?scene=tongue-t",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "tongue-k",
+   "path": "/anatomy-preview?scene=tongue-k",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "tongue-back",
+   "path": "/anatomy-preview?scene=tongue-back",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "root-before",
+   "path": "/anatomy-preview?scene=root-before",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "root-after",
+   "path": "/anatomy-preview?scene=root-after",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-1",
+   "path": "/anatomy-preview?scene=sequence-1",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-2",
+   "path": "/anatomy-preview?scene=sequence-2",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-2-k",
+   "path": "/anatomy-preview?scene=sequence-2&tongue=k",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-2-back",
+   "path": "/anatomy-preview?scene=sequence-2&tongue=back",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-3",
+   "path": "/anatomy-preview?scene=sequence-3",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-3-k",
+   "path": "/anatomy-preview?scene=sequence-3&tongue=k",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-3-back",
+   "path": "/anatomy-preview?scene=sequence-3&tongue=back",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-4",
+   "path": "/anatomy-preview?scene=sequence-4",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-4-k",
+   "path": "/anatomy-preview?scene=sequence-4&tongue=k",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "sequence-4-back",
+   "path": "/anatomy-preview?scene=sequence-4&tongue=back",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "test-exhale",
+   "path": "/anatomy-preview?scene=test-exhale",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "test-belly",
+   "path": "/anatomy-preview?scene=test-belly",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  },
+  {
+   "name": "test-head",
+   "path": "/anatomy-preview?scene=test-head",
+   "clip": "figure.anatomy",
+   "setup": "const g=[...document.querySelectorAll(\".anatomy-pins g\")].map(e=>{const c=e.querySelector(\"circle,rect\").getBoundingClientRect();return {id:e.dataset.label,r:c}});const box=document.querySelector(\".anatomy-pins\").getBoundingClientRect();for(let i=0;i<g.length;i++){const a=g[i].r;if(a.left<box.left-1||a.right>box.right+1||a.top<box.top-1||a.bottom>box.bottom+1)console.error(\"label outside figure\",location.hash,g[i].id);for(let j=i+1;j<g.length;j++){const b=g[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)console.error(\"labels overlap\",location.hash,g[i].id,g[j].id)}}"
+  }
+ ]
+}

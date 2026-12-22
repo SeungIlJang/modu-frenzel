@@ -1,0 +1,132 @@
+{
+ "init": "window.__off=+sessionStorage.getItem('__off')||0;{const r=Date.now.bind(Date);Date.now=()=>r()+window.__off}\nwindow.__skip=s=>{window.__off+=s*1000;sessionStorage.setItem('__off',window.__off)}\nwindow.__wait=ms=>new Promise(r=>setTimeout(r,ms))\nwindow.__click=async t=>{let b;for(let i=0;i<30&&!b;i++){b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t);if(!b)await window.__wait(100)}if(!b)throw new Error('no button \"'+t+'\" at '+location.hash+': '+document.body.innerText.slice(0,200));b.click();await window.__wait(600)}\nwindow.__tap=async()=>{const m=document.querySelector('main.session');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));await window.__wait(250)}\nwindow.__expect=async t=>{for(let i=0;i<20;i++){if(document.body.innerText.includes(t))return;await window.__wait(100)}throw new Error('missing \"'+t+'\" at '+location.hash+': '+document.body.innerText.replace(/\\s+/g,' ').slice(0,300))}\nwindow.__startTable=async k=>{location.hash='#/breath/table/'+k;await window.__wait(600);await window.__click(k==='prep'?'시작하기':'이 표로 시작');await window.__click('확인하고 시작');await window.__expect('준비 호흡')}",
+ "seed": "fixtures/sample-db.json",
+ "routes": [
+  {
+   "name": "table-co2",
+   "path": "/breath/table/co2",
+   "setup": "await __expect('최대 기록 2:06 기준 · 자동 생성');await __expect('8회차');await __expect('참기 1:00')",
+   "full": false
+  },
+  {
+   "name": "table-o2",
+   "path": "/breath/table/o2",
+   "setup": "await __expect('참기 0:50');await __expect('참기 1:40')",
+   "full": false
+  },
+  {
+   "name": "edit-co2",
+   "path": "/breath/edit/co2",
+   "setup": "const i=document.querySelectorAll('input')[1];i.value='120';i.dispatchEvent(new Event('input'));await __wait(200);await __expect('무리하지 마세요')",
+   "full": false
+  },
+  {
+   "name": "edit-saved",
+   "path": "/breath/edit/co2",
+   "setup": "const ins=document.querySelectorAll('input');ins[1].value='999';ins[1].dispatchEvent(new Event('input'));ins[0].value='5';ins[0].dispatchEvent(new Event('input'));await __click('미리보기로');await __expect('직접 고침');await __expect('준비 호흡 1:00\\n참기 2:06')",
+   "full": false
+  },
+  {
+   "name": "live-prep",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');await __expect('다음 구간 · 참기 · 1:00');await __expect('1 / 8회차')",
+   "full": false
+  },
+  {
+   "name": "live-hold",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(60);await __wait(400);await __expect('눌러서 밝게');await __tap();if(document.querySelector('.dim-overlay'))throw new Error('tap did not wake');await __tap();await __tap();await __expect('참는 중');await __expect('수축 2번')",
+   "full": false
+  },
+  {
+   "name": "live-prep-tap-ignored",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');await __tap();__skip(60);await __wait(400);await __expect('수축 0번')",
+   "full": false
+  },
+  {
+   "name": "live-pause-in-hold",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(70);await __wait(400);await __click('잠깐 멈춤');await __expect('멈춤');await __expect('천천히 숨 쉬세요');__skip(500);await __wait(300);await __click('이어 하기');await __expect('회복 호흡');await __expect('00:20')",
+   "full": false
+  },
+  {
+   "name": "live-hidden",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(65);await __wait(300);Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));await __wait(300);await __expect('멈춤');delete document.visibilityState;await __click('이어 하기');await __expect('회복 호흡')",
+   "full": false
+  },
+  {
+   "name": "result-stopped",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(65);await __wait(300);await __tap();await __tap();await __click('그만하기');await __expect('0 / 8회차까지');await __expect('스스로 멈췄어요');await __expect('1회차 · 0:0');await __expect('첫 수축(1번)')",
+   "full": false
+  },
+  {
+   "name": "result-finished",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(5000);await __wait(800);await __expect('8 / 8회차까지');await __expect('끝까지 마쳤어요')",
+   "full": false
+  },
+  {
+   "name": "prep-table",
+   "path": "/breath/table/prep",
+   "setup": "await __expect('준비 호흡만');await __expect('예상 소요 3:00')",
+   "full": false
+  },
+  {
+   "name": "prep-live",
+   "path": "/breath/types",
+   "setup": "await __startTable('prep');await __expect('준비 호흡만 · 1 / 1회차');__skip(180);await __wait(800);await __expect('준비 호흡 3:00')",
+   "full": false
+  },
+  {
+   "name": "max-intro",
+   "path": "/breath/max",
+   "setup": "await __expect('하루에 여러 번 재지 마세요');await __expect('준비 호흡 1:00');await __expect('몰아쉬지 마세요. ')",
+   "full": false
+  },
+  {
+   "name": "max-prep",
+   "path": "/breath/max",
+   "setup": "await __click('시작하기');await __click('확인하고 시작');await __expect('준비 호흡');await __expect('01:00');await __expect('내쉬기');await __expect('평소만큼만');__skip(7);await __wait(300);await __expect('들이쉬기');__skip(46);await __wait(300);await __expect('한 번 들이쉰 뒤 참아요')",
+   "full": false
+  },
+  {
+   "name": "max-hold",
+   "path": "/breath/max",
+   "setup": "await __click('시작하기');await __click('확인하고 시작');__skip(60+83);await __wait(400);await __expect('참는 중');await __expect('01:2');document.querySelector('main').click();await __wait(200);await __expect('—:—')",
+   "full": false
+  },
+  {
+   "name": "max-result",
+   "path": "/breath/max",
+   "setup": "await __click('시작하기');await __click('확인하고 시작');__skip(60+95);await __wait(400);await __click('끝내기');await __expect('회복 호흡');__skip(20);await __wait(800);await __expect('1:3');await __expect('기록을 남길까요')",
+   "full": false
+  },
+  {
+   "name": "max-saved-today",
+   "path": "/breath/max",
+   "setup": "await __click('시작하기');await __click('확인하고 시작');__skip(60+95);await __wait(400);await __click('끝내기');__skip(20);await __wait(800);await __click('저장하기');await __expect('1:3');location.hash='#/breath/max';await __wait(600);await __expect('오늘은 이미 쟀어요');location.hash='#/breath/table/co2';await __wait(600);await __expect('최대 기록 1:3');await __expect('참기 0:45')",
+   "full": false
+  },
+  {
+   "name": "max-known",
+   "path": "/breath/max",
+   "setup": "const ins=document.querySelectorAll('input');ins[0].value='3';ins[0].dispatchEvent(new Event('input'));ins[1].value='0';ins[1].dispatchEvent(new Event('input'));await __wait(100);await __click('넣기');location.hash='#/breath/table/o2';await __wait(600);await __expect('최대 기록 3:00 기준');await __expect('참기 2:20');location.hash='#/breath/max';await __wait(600);if(document.body.innerText.includes('오늘은 이미 쟀어요'))throw new Error('known record counted as measured')",
+   "full": false
+  },
+  {
+   "name": "live-dim",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(65);await __wait(400);await __expect('눌러서 밝게');await __expect('참는 중')",
+   "full": false
+  },
+  {
+   "name": "settings-guide",
+   "path": "/settings",
+   "setup": "await __expect('물결 소리');await __expect('무음 모드에서도');await __click('켜 두고 어둡게');location.hash='#/safety/start';await __expect('화면을 켠 채 어둡게')",
+   "full": false
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>프렌젤 해부 시안 검토</title><style>@font-face{font-family:NotoSansKR;src:url("../../public/fonts/NotoSansKR-VF.subset.woff2")} *{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#071b27;--surface:#102b37;--diagram:#0a2230;--ink:#edf6f4;--muted:#b8cbd0;--line:#557b87;--draft-air:#79ded0;--draft-seal:#ffd28d;--draft-pocket:#164453;--body:#52777e;--contour:#a7c7bd;--lung:#35636d;--tongue:#bf7d7e;--tongue-line:#f1b2ac}
+:root[data-theme=light]{color-scheme:light;--bg:#f1f6f3;--surface:#fff;--diagram:#e5f0ee;--ink:#18313c;--muted:#375760;--line:#557b87;--draft-air:#08746e;--draft-seal:#85492a;--draft-pocket:#d1ebe7;--body:#bdd3d0;--contour:#426b70;--lung:#abc8c1;--tongue:#cb9291;--tongue-line:#8f5759}
+body{margin:0;font:16px/1.6 NotoSansKR,system-ui,sans-serif;color:var(--ink);background:var(--bg)} main{max-width:930px;margin:auto;padding:24px 14px 48px} h1{font-size:26px;margin:0} h2{font-size:19px;margin:0 0 5px} p{color:var(--muted);margin:0 0 12px} button{min-height:48px;padding:0 14px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:8px 0 16px} .grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))} article{border:1px solid var(--line);background:var(--surface);border-radius:22px;padding:13px;min-width:0} .wide{grid-column:1/-1} svg{display:block;width:100%;height:auto;background:var(--diagram);border-radius:16px} .section-diagram{max-height:390px} .comparison{max-height:370px} .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:10px} .pair strong{display:block} .pair p{margin:0} .body{fill:var(--body);stroke:var(--contour);stroke-width:3} .cavity{fill:var(--draft-pocket);stroke:var(--draft-air);stroke-width:2} .lung{fill:var(--lung);stroke:var(--contour);stroke-width:2} .comparison .tongue{fill:var(--tongue);stroke:var(--tongue-line);stroke-width:2} .comparison .ear,.comparison .seal{fill:none;stroke:var(--draft-seal);stroke-width:4;stroke-linecap:round} .rest,.divider{fill:none;stroke:var(--line);stroke-width:2} .flow,.force{fill:none;stroke-width:4;stroke-linecap:round} .flow{stroke:var(--draft-air);stroke-dasharray:7 5;marker-end:url(#cmp-air)} .force{stroke:var(--draft-seal);marker-end:url(#cmp-force)} @media(max-width:590px){.grid{grid-template-columns:minmax(0,1fr)}}
+:root{--ear-fill:#0e3040;--pin-fill:#09232e;--pin-ink:#edf6f4}
+:root[data-theme=light]{--ear-fill:#edf7f4;--pin-fill:#edf7f4;--pin-ink:#18313c}
+.pin-line{fill:none;stroke:var(--pin-ink);stroke-width:1.4;opacity:.9}
+.pin{fill:var(--pin-fill);stroke:var(--pin-ink);stroke-width:1.5}
+.pin-text{fill:var(--pin-ink);font:bold 15px NotoSansKR,system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.finger{fill:var(--body);stroke:var(--contour);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px}
+.legend li{display:flex;align-items:baseline;gap:6px;font-size:14px;overflow-wrap:break-word}
+.legend span{display:inline-grid;place-items:center;min-width:20px;height:20px;border:1px solid var(--line);border-radius:100%}
+.pair{gap:10px;text-align:center}.pair h3{margin:0;font-size:18px}.pair ul{list-style:none;margin:4px 0 0;padding:0;font-size:15px}
+.abdomen-before{fill:none;stroke:var(--contour);stroke-width:2;stroke-dasharray:4 5}.belly-wall{fill:none;stroke:var(--contour);stroke-width:3;stroke-linecap:round}
+</style></head><body><main><h1>프렌젤 해부 시안 검토</h1><p>실선은 막힌 곳, 빗금은 코안과 목 안쪽을 지나 혀 접촉점 뒤까지 이어진 공기 공간입니다. 혀 위치를 비교하는 세 그림에서 연구개는 중립입니다.</p><button type="button" id="theme" aria-pressed="false">밝은 화면</button><div class="grid"><article><h2>앞쪽 막기(T)</h2><p>혀 앞부분이 윗니 뒤쪽에 넓게 닿습니다.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" class="section-diagram" aria-label="앞쪽 막기(T)">
+
+<defs><style>
+.skin{fill:#52777e;stroke:#a7c7bd;stroke-width:3}.bone{fill:#d3c8ad;stroke:#f0e5cb;stroke-width:2}.nose{fill:#164453;stroke:#7ed4c8;stroke-width:2}.mouth{fill:#173a48;stroke:#79cabe;stroke-width:2}.pharynx{fill:#12313e;stroke:#9bced0;stroke-width:2}.tongue{fill:#bf7d7e;stroke:#f1b2ac;stroke-width:3}.soft{fill:#dcae94;stroke:#f1c9b0;stroke-width:2}.organ{fill:#83a9a8;stroke:#d1e4d9;stroke-width:2}.airway{fill:#1a4a58;stroke:#8fd1ce;stroke-width:2}.foodway{fill:#605460;stroke:#c8aab2;stroke-width:2}.leader{fill:none;stroke:#adcbd0;stroke-width:1.5}.ear{fill:none;stroke:#f0cc9e;stroke-width:3}.tube{fill:none;stroke:#f0cc9e;stroke-width:3;stroke-dasharray:5 4}.tag circle{fill:#09232e;stroke:#e9f3e8;stroke-width:1.5}.tag text{fill:#fff;font:bold 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.airflow{fill:none;stroke:#79ded0;stroke-width:5;stroke-dasharray:8 7;stroke-linecap:round}.seal{stroke:#ffd28d;stroke-width:7;stroke-linecap:round}#tongue-root,#soft-up,#glottis-closed,#airflow{display:none}
+.light .skin{fill:#bdd3d0;stroke:#426b70}.light .nose,.light .mouth,.light .pharynx,.light .airway{fill:#e0f0ee;stroke:#087b78}.light .foodway{fill:#e4dbe0;stroke:#896773}.light .tag circle{fill:#173a48}.light .ear,.light .tube{stroke:#8e623c}
+</style><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#79ded0"/></marker><pattern id="air-hatch-tongue-t" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="var(--draft-air)" opacity=".62" stroke-width="1.4"/></pattern><marker id="draft-arrow-tongue-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--draft-air)"/></marker></defs>
+<!-- Outer profile and neck. The brow, nose, lips and chin are distinct silhouettes. -->
+<path class="skin" d="M213 29 C151 24 99 61 77 112 L71 139 L49 161 L66 176 Q68 183 60 188 C53 193 50 198 57 200 Q61 201 66 202 C58 204 51 207 56 213 C60 218 69 217 72 225 C58 243 64 267 78 276 Q89 290 112 301 C151 316 193 303 215 328 C228 343 225 358 225 382 L225 544 L348 544 L344 362 C351 320 360 251 344 193 C334 97 282 38 213 29Z"/>
+<!-- Cranial base and hard palate frame -->
+<path class="bone" d="M104 100 Q169 63 246 96 Q274 110 280 147 L258 154 Q220 134 177 137 L109 138Z"/>
+<path class="nose" d="M73 159 Q106 130 156 137 L244 145 Q270 151 278 174 L277 201 L252 210 Q238 186 207 185 L111 186 L78 180Z"/>
+<path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="#5a9d9d" stroke-width="4" stroke-linecap="round"/>
+<!-- Hard palate is a firm horizontal partition; the posterior soft palate is separate. -->
+<path class="bone" d="M91 188 Q165 186 220 185 L230 194 Q156 199 92 199Z"/>
+<path class="mouth" d="M76 219 Q122 205 196 203 L234 205 Q256 220 261 253 L256 313 Q227 318 199 303 L119 292 Q82 272 76 250Z"/>
+
+
+<path class="tongue" d="M85 261 C92 241 91 216 98 204 Q105 194 118 198 C130 202 131 216 151 225 Q206 221 229 249 Q242 263 246 286 Q249 306 264 327 Q238 327 224 314 Q199 298 170 302 Q119 305 87 284Z"/>
+<!-- Nasopharynx and oropharynx share a posterior vertical space. -->
+<path class="pharynx" d="M279 169 Q302 174 309 195 L311 278 Q307 313 298 348 L277 357 Q276 316 269 287 Q282 267 282 248 Q292 219 279 205Z"/>
+<!-- Epiglottis lies above the glottis, beside the tongue root. -->
+<path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+<!-- The laryngeal air path is anterior (left); the esophagus is posterior (right). -->
+<path class="organ" d="M265 345 Q277 332 294 341 L313 366 L310 420 L274 420 L258 382Z"/>
+<path class="airway" d="M272 389 L297 389 L307 540 L277 540Z"/>
+<path class="foodway" d="M319 365 Q334 356 344 373 L341 540 L313 540 L315 417Z"/>
+<path fill="#173a48" d="M273 359 Q287 355 303 359 L297 389 H272Z"/>
+
+
+<!-- The auditory tube opening is on the lateral nasopharyngeal wall: symbol only. -->
+<circle cx="297" cy="187" r="5" fill="#f0cc9e"/><path class="tube" d="M298 187 Q336 167 351 137"/>
+<g transform="translate(361 117)"><circle r="35" fill="var(--ear-fill)" stroke="var(--draft-seal)" stroke-width="2"/><path class="ear" d="M-8 -21 Q15 -18 15 0 Q15 16 1 21 M-4 -17 Q6 -8 1 0 Q-5 9 -2 15 M17 -18 L17 20"/></g>
+<path d="M66 170 L76 158 Q111 134 156 137 L244 145 Q268 150 280 174 Q299 177 308 195 L311 276 Q307 321 296 351 Q304 360 304 373 H272 L273 361 Q270 348 275 335 L265 315 Q266 302 246 286 Q242 263 229 249 Q206 221 151 225 C131 216 130 202 118 198 L101 198 Q150 197 230 195 Q243 187 220 185 L106 186 L78 180 L66 181Z" fill="var(--draft-pocket)" stroke="var(--draft-air)" stroke-width="1.5"/>
+ <path d="M66 170 L76 158 Q111 134 156 137 L244 145 Q268 150 280 174 Q299 177 308 195 L311 276 Q307 321 296 351 Q304 360 304 373 H272 L273 361 Q270 348 275 335 L265 315 Q266 302 246 286 Q242 263 229 249 Q206 221 151 225 C131 216 130 202 118 198 L101 198 Q150 197 230 195 Q243 187 220 185 L106 186 L78 180 L66 181Z" fill="url(#air-hatch-tongue-t)"/>
+ <path class="soft" d="M229 190 C250 191 263 201 271 212 Q275 222 272 229 Q270 234 266 230 Q264 218 251 211 Q242 204 229 202Z"/>
+ <path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+ <path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="var(--draft-air)" opacity=".35" stroke-width="3" stroke-linecap="round"/>
+ <path d="M67 177 Q53 182 47 178 Q43 175 47 169 L57 161 Q65 155 71 161 Q73 164 70 168 M63 183 Q69 178 74 180" class="finger"/>
+ <path d="M66 167 L68 182 M272 373 H304 M100 200 Q109 196 118 199" stroke="var(--draft-seal)" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <circle cx="297" cy="187" r="5" fill="var(--draft-seal)" stroke="var(--diagram)" stroke-width="1.5"/>
+<path class="pin-line" d="M39 157 L59 170"/><g transform="translate(27 157)"><circle class="pin" r="12"/><text class="pin-text" y=".7">1</text></g><path class="pin-line" d="M100 233 L109 207"/><g transform="translate(96 246)"><circle class="pin" r="12"/><text class="pin-text" y=".7">2</text></g><path class="pin-line" d="M233 219 L245 207"/><g transform="translate(225 230)"><circle class="pin" r="12"/><text class="pin-text" y=".7">3</text></g><path class="pin-line" d="M326 199 L298 187"/><g transform="translate(338 206)"><circle class="pin" r="12"/><text class="pin-text" y=".7">4</text></g><path class="pin-line" d="M327 374 L304 374"/><g transform="translate(339 374)"><circle class="pin" r="12"/><text class="pin-text" y=".7">5</text></g></svg><ol class="legend"><li><span>1</span>막은 코</li><li><span>2</span>혀가 닿는 곳</li><li><span>3</span>말랑한 입천장</li><li><span>4</span>귀로 가는 관 입구</li><li><span>5</span>닫힌 성문</li></ol></article><article><h2>가운데 막기(K)</h2><p>혀 가운데가 둥글게 올라와 입천장에 닿습니다. K는 앱의 훈련용 표기입니다.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" class="section-diagram" aria-label="가운데 막기(K)">
+
+<defs><style>
+.skin{fill:#52777e;stroke:#a7c7bd;stroke-width:3}.bone{fill:#d3c8ad;stroke:#f0e5cb;stroke-width:2}.nose{fill:#164453;stroke:#7ed4c8;stroke-width:2}.mouth{fill:#173a48;stroke:#79cabe;stroke-width:2}.pharynx{fill:#12313e;stroke:#9bced0;stroke-width:2}.tongue{fill:#bf7d7e;stroke:#f1b2ac;stroke-width:3}.soft{fill:#dcae94;stroke:#f1c9b0;stroke-width:2}.organ{fill:#83a9a8;stroke:#d1e4d9;stroke-width:2}.airway{fill:#1a4a58;stroke:#8fd1ce;stroke-width:2}.foodway{fill:#605460;stroke:#c8aab2;stroke-width:2}.leader{fill:none;stroke:#adcbd0;stroke-width:1.5}.ear{fill:none;stroke:#f0cc9e;stroke-width:3}.tube{fill:none;stroke:#f0cc9e;stroke-width:3;stroke-dasharray:5 4}.tag circle{fill:#09232e;stroke:#e9f3e8;stroke-width:1.5}.tag text{fill:#fff;font:bold 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.airflow{fill:none;stroke:#79ded0;stroke-width:5;stroke-dasharray:8 7;stroke-linecap:round}.seal{stroke:#ffd28d;stroke-width:7;stroke-linecap:round}#tongue-root,#soft-up,#glottis-closed,#airflow{display:none}
+.light .skin{fill:#bdd3d0;stroke:#426b70}.light .nose,.light .mouth,.light .pharynx,.light .airway{fill:#e0f0ee;stroke:#087b78}.light .foodway{fill:#e4dbe0;stroke:#896773}.light .tag circle{fill:#173a48}.light .ear,.light .tube{stroke:#8e623c}
+</style><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#79ded0"/></marker><pattern id="air-hatch-tongue-k" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="var(--draft-air)" opacity=".62" stroke-width="1.4"/></pattern><marker id="draft-arrow-tongue-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--draft-air)"/></marker></defs>
+<!-- Outer profile and neck. The brow, nose, lips and chin are distinct silhouettes. -->
+<path class="skin" d="M213 29 C151 24 99 61 77 112 L71 139 L49 161 L66 176 Q68 183 60 188 C53 193 50 198 57 200 Q61 201 66 202 C58 204 51 207 56 213 C60 218 69 217 72 225 C58 243 64 267 78 276 Q89 290 112 301 C151 316 193 303 215 328 C228 343 225 358 225 382 L225 544 L348 544 L344 362 C351 320 360 251 344 193 C334 97 282 38 213 29Z"/>
+<!-- Cranial base and hard palate frame -->
+<path class="bone" d="M104 100 Q169 63 246 96 Q274 110 280 147 L258 154 Q220 134 177 137 L109 138Z"/>
+<path class="nose" d="M73 159 Q106 130 156 137 L244 145 Q270 151 278 174 L277 201 L252 210 Q238 186 207 185 L111 186 L78 180Z"/>
+<path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="#5a9d9d" stroke-width="4" stroke-linecap="round"/>
+<!-- Hard palate is a firm horizontal partition; the posterior soft palate is separate. -->
+<path class="bone" d="M91 188 Q165 186 220 185 L230 194 Q156 199 92 199Z"/>
+<path class="mouth" d="M76 219 Q122 205 196 203 L234 205 Q256 220 261 253 L256 313 Q227 318 199 303 L119 292 Q82 272 76 250Z"/>
+
+
+<path class="tongue" d="M85 261 Q111 236 138 229 C151 225 147 208 160 200 Q171 193 185 195 C207 194 207 228 229 249 Q242 263 246 286 Q249 306 264 327 Q238 327 224 314 Q199 298 170 302 Q119 305 87 284Z"/>
+<!-- Nasopharynx and oropharynx share a posterior vertical space. -->
+<path class="pharynx" d="M279 169 Q302 174 309 195 L311 278 Q307 313 298 348 L277 357 Q276 316 269 287 Q282 267 282 248 Q292 219 279 205Z"/>
+<!-- Epiglottis lies above the glottis, beside the tongue root. -->
+<path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+<!-- The laryngeal air path is anterior (left); the esophagus is posterior (right). -->
+<path class="organ" d="M265 345 Q277 332 294 341 L313 366 L310 420 L274 420 L258 382Z"/>
+<path class="airway" d="M272 389 L297 389 L307 540 L277 540Z"/>
+<path class="foodway" d="M319 365 Q334 356 344 373 L341 540 L313 540 L315 417Z"/>
+<path fill="#173a48" d="M273 359 Q287 355 303 359 L297 389 H272Z"/>
+
+
+<!-- The auditory tube opening is on the lateral nasopharyngeal wall: symbol only. -->
+<circle cx="297" cy="187" r="5" fill="#f0cc9e"/><path class="tube" d="M298 187 Q336 167 351 137"/>
+<g transform="translate(361 117)"><circle r="35" fill="var(--ear-fill)" stroke="var(--draft-seal)" stroke-width="2"/><path class="ear" d="M-8 -21 Q15 -18 15 0 Q15 16 1 21 M-4 -17 Q6 -8 1 0 Q-5 9 -2 15 M17 -18 L17 20"/></g>
+<path d="M66 170 L76 158 Q111 134 156 137 L244 145 Q268 150 280 174 Q299 177 308 195 L311 276 Q307 321 296 351 Q304 360 304 373 H272 L273 361 Q270 348 275 335 L265 315 Q266 302 246 286 Q242 263 229 249 C207 228 207 194 185 195 Q206 194 230 195 Q243 187 220 185 L106 186 L78 180 L66 181Z" fill="var(--draft-pocket)" stroke="var(--draft-air)" stroke-width="1.5"/>
+ <path d="M66 170 L76 158 Q111 134 156 137 L244 145 Q268 150 280 174 Q299 177 308 195 L311 276 Q307 321 296 351 Q304 360 304 373 H272 L273 361 Q270 348 275 335 L265 315 Q266 302 246 286 Q242 263 229 249 C207 228 207 194 185 195 Q206 194 230 195 Q243 187 220 185 L106 186 L78 180 L66 181Z" fill="url(#air-hatch-tongue-k)"/>
+ <path class="soft" d="M229 190 C250 191 263 201 271 212 Q275 222 272 229 Q270 234 266 230 Q264 218 251 211 Q242 204 229 202Z"/>
+ <path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+ <path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="var(--draft-air)" opacity=".35" stroke-width="3" stroke-linecap="round"/>
+ <path d="M67 177 Q53 182 47 178 Q43 175 47 169 L57 161 Q65 155 71 161 Q73 164 70 168 M63 183 Q69 178 74 180" class="finger"/>
+ <path d="M66 167 L68 182 M272 373 H304 M166 197 Q176 194 187 196" stroke="var(--draft-seal)" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <circle cx="297" cy="187" r="5" fill="var(--draft-seal)" stroke="var(--diagram)" stroke-width="1.5"/>
+<path class="pin-line" d="M39 157 L59 170"/><g transform="translate(27 157)"><circle class="pin" r="12"/><text class="pin-text" y=".7">1</text></g><path class="pin-line" d="M174 224 L178 202"/><g transform="translate(172 238)"><circle class="pin" r="12"/><text class="pin-text" y=".7">2</text></g><path class="pin-line" d="M236 219 L245 207"/><g transform="translate(228 230)"><circle class="pin" r="12"/><text class="pin-text" y=".7">3</text></g><path class="pin-line" d="M326 199 L298 187"/><g transform="translate(338 206)"><circle class="pin" r="12"/><text class="pin-text" y=".7">4</text></g><path class="pin-line" d="M327 374 L304 374"/><g transform="translate(339 374)"><circle class="pin" r="12"/><text class="pin-text" y=".7">5</text></g></svg><ol class="legend"><li><span>1</span>막은 코</li><li><span>2</span>혀가 닿는 곳</li><li><span>3</span>말랑한 입천장</li><li><span>4</span>귀로 가는 관 입구</li><li><span>5</span>닫힌 성문</li></ol></article><article><h2>뒤쪽 막기</h2><p>혀 뒤쪽이 입천장의 뒤쪽에 닿습니다. 코와 목 사이의 통로는 열려 있습니다.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" class="section-diagram" aria-label="뒤쪽 막기">
+
+<defs><style>
+.skin{fill:#52777e;stroke:#a7c7bd;stroke-width:3}.bone{fill:#d3c8ad;stroke:#f0e5cb;stroke-width:2}.nose{fill:#164453;stroke:#7ed4c8;stroke-width:2}.mouth{fill:#173a48;stroke:#79cabe;stroke-width:2}.pharynx{fill:#12313e;stroke:#9bced0;stroke-width:2}.tongue{fill:#bf7d7e;stroke:#f1b2ac;stroke-width:3}.soft{fill:#dcae94;stroke:#f1c9b0;stroke-width:2}.organ{fill:#83a9a8;stroke:#d1e4d9;stroke-width:2}.airway{fill:#1a4a58;stroke:#8fd1ce;stroke-width:2}.foodway{fill:#605460;stroke:#c8aab2;stroke-width:2}.leader{fill:none;stroke:#adcbd0;stroke-width:1.5}.ear{fill:none;stroke:#f0cc9e;stroke-width:3}.tube{fill:none;stroke:#f0cc9e;stroke-width:3;stroke-dasharray:5 4}.tag circle{fill:#09232e;stroke:#e9f3e8;stroke-width:1.5}.tag text{fill:#fff;font:bold 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.airflow{fill:none;stroke:#79ded0;stroke-width:5;stroke-dasharray:8 7;stroke-linecap:round}.seal{stroke:#ffd28d;stroke-width:7;stroke-linecap:round}#tongue-root,#soft-up,#glottis-closed,#airflow{display:none}
+.light .skin{fill:#bdd3d0;stroke:#426b70}.light .nose,.light .mouth,.light .pharynx,.light .airway{fill:#e0f0ee;stroke:#087b78}.light .foodway{fill:#e4dbe0;stroke:#896773}.light .tag circle{fill:#173a48}.light .ear,.light .tube{stroke:#8e623c}
+</style><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#79ded0"/></marker><pattern id="air-hatch-tongue-back" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="var(--draft-air)" opacity=".62" stroke-width="1.4"/></pattern><marker id="draft-arrow-tongue-back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--draft-air)"/></marker></defs>
+<!-- Outer profile and neck. The brow, nose, lips and chin are distinct silhouettes. -->
+<path class="skin" d="M213 29 C151 24 99 61 77 112 L71 139 L49 161 L66 176 Q68 183 60 188 C53 193 50 198 57 200 Q61 201 66 202 C58 204 51 207 56 213 C60 218 69 217 72 225 C58 243 64 267 78 276 Q89 290 112 301 C151 316 193 303 215 328 C228 343 225 358 225 382 L225 544 L348 544 L344 362 C351 320 360 251 344 193 C334 97 282 38 213 29Z"/>
+<!-- Cranial base and hard palate frame -->
+<path class="bone" d="M104 100 Q169 63 246 96 Q274 110 280 147 L258 154 Q220 134 177 137 L109 138Z"/>
+<path class="nose" d="M73 159 Q106 130 156 137 L244 145 Q270 151 278 174 L277 201 L252 210 Q238 186 207 185 L111 186 L78 180Z"/>
+<path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="#5a9d9d" stroke-width="4" stroke-linecap="round"/>
+<!-- Hard palate is a firm horizontal partition; the posterior soft palate is separate. -->
+<path class="bone" d="M91 188 Q165 186 220 185 L230 194 Q156 199 92 199Z"/>
+<path class="mouth" d="M76 219 Q122 205 196 203 L234 205 Q256 220 261 253 L256 313 Q227 318 199 303 L119 292 Q82 272 76 250Z"/>
+
+
+<path class="tongue" d="M85 261 Q112 229 156 230 Q194 228 216 213 Q228 201 236 204 C245 207 247 223 250 240 Q252 262 246 286 Q249 306 264 327 Q238 327 224 314 Q199 298 170 302 Q119 305 87 284Z"/>
+<!-- Nasopharynx and oropharynx share a posterior vertical space. -->
+<path class="pharynx" d="M279 169 Q302 174 309 195 L311 278 Q307 313 298 348 L277 357 Q276 316 269 287 Q282 267 282 248 Q292 219 279 205Z"/>
+<!-- Epiglottis lies above the glottis, beside the tongue root. -->
+<path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+<!-- The laryngeal air path is anterior (left); the esophagus is posterior (right). -->
+<path class="organ" d="M265 345 Q277 332 294 341 L313 366 L310 420 L274 420 L258 382Z"/>
+<path class="airway" d="M272 389 L297 389 L307 540 L277 540Z"/>
+<path class="foodway" d="M319 365 Q334 356 344 373 L341 540 L313 540 L315 417Z"/>
+<path fill="#173a48" d="M273 359 Q287 355 303 359 L297 389 H272Z"/>
+
+
+<!-- The auditory tube opening is on the lateral nasopharyngeal wall: symbol only. -->
+<circle cx="297" cy="187" r="5" fill="#f0cc9e"/><path class="tube" d="M298 187 Q336 167 351 137"/>
+<g transform="translate(361 117)"><circle r="35" fill="var(--ear-fill)" stroke="var(--draft-seal)" stroke-width="2"/><path class="ear" d="M-8 -21 Q15 -18 15 0 Q15 16 1 21 M-4 -17 Q6 -8 1 0 Q-5 9 -2 15 M17 -18 L17 20"/></g>
+<path d="M66 170 L76 158 Q111 134 156 137 L244 145 Q268 150 280 174 Q299 177 308 195 L311 276 Q307 321 296 351 Q304 360 304 373 H272 L273 361 Q270 348 275 335 L265 315 Q266 302 246 286 Q252 262 250 240 C247 223 245 207 236 204 L230 201 Q243 187 220 185 L106 186 L78 180 L66 181Z" fill="var(--draft-pocket)" stroke="var(--draft-air)" stroke-width="1.5"/>
+ <path d="M66 170 L76 158 Q111 134 156 137 L244 145 Q268 150 280 174 Q299 177 308 195 L311 276 Q307 321 296 351 Q304 360 304 373 H272 L273 361 Q270 348 275 335 L265 315 Q266 302 246 286 Q252 262 250 240 C247 223 245 207 236 204 L230 201 Q243 187 220 185 L106 186 L78 180 L66 181Z" fill="url(#air-hatch-tongue-back)"/>
+ <path class="soft" d="M229 190 C250 191 263 201 271 212 Q275 222 272 229 Q270 234 266 230 Q264 218 251 211 Q242 204 229 202Z"/>
+ <path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+ <path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="var(--draft-air)" opacity=".35" stroke-width="3" stroke-linecap="round"/>
+ <path d="M67 177 Q53 182 47 178 Q43 175 47 169 L57 161 Q65 155 71 161 Q73 164 70 168 M63 183 Q69 178 74 180" class="finger"/>
+ <path d="M66 167 L68 182 M272 373 H304 M226 206 Q231 202 237 205" stroke="var(--draft-seal)" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <circle cx="297" cy="187" r="5" fill="var(--draft-seal)" stroke="var(--diagram)" stroke-width="1.5"/>
+<path class="pin-line" d="M39 157 L59 170"/><g transform="translate(27 157)"><circle class="pin" r="12"/><text class="pin-text" y=".7">1</text></g><path class="pin-line" d="M211 222 L228 209"/><g transform="translate(203 232)"><circle class="pin" r="12"/><text class="pin-text" y=".7">2</text></g><path class="pin-line" d="M269 239 L268 228"/><g transform="translate(270 251)"><circle class="pin" r="12"/><text class="pin-text" y=".7">3</text></g><path class="pin-line" d="M326 199 L298 187"/><g transform="translate(338 206)"><circle class="pin" r="12"/><text class="pin-text" y=".7">4</text></g><path class="pin-line" d="M327 374 L304 374"/><g transform="translate(339 374)"><circle class="pin" r="12"/><text class="pin-text" y=".7">5</text></g></svg><ol class="legend"><li><span>1</span>막은 코</li><li><span>2</span>혀가 닿는 곳</li><li><span>3</span>말랑한 입천장</li><li><span>4</span>귀로 가는 관 입구</li><li><span>5</span>닫힌 성문</li></ol></article><article><h2>연구개 내려감</h2><p>연구개 끝과 살짝 올라온 혀 뒤가 맞닿습니다. 점선 화살표는 열린 코 쪽 길입니다.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" class="section-diagram" aria-label="연구개 내려감">
+
+<defs><style>
+.skin{fill:#52777e;stroke:#a7c7bd;stroke-width:3}.bone{fill:#d3c8ad;stroke:#f0e5cb;stroke-width:2}.nose{fill:#164453;stroke:#7ed4c8;stroke-width:2}.mouth{fill:#173a48;stroke:#79cabe;stroke-width:2}.pharynx{fill:#12313e;stroke:#9bced0;stroke-width:2}.tongue{fill:#bf7d7e;stroke:#f1b2ac;stroke-width:3}.soft{fill:#dcae94;stroke:#f1c9b0;stroke-width:2}.organ{fill:#83a9a8;stroke:#d1e4d9;stroke-width:2}.airway{fill:#1a4a58;stroke:#8fd1ce;stroke-width:2}.foodway{fill:#605460;stroke:#c8aab2;stroke-width:2}.leader{fill:none;stroke:#adcbd0;stroke-width:1.5}.ear{fill:none;stroke:#f0cc9e;stroke-width:3}.tube{fill:none;stroke:#f0cc9e;stroke-width:3;stroke-dasharray:5 4}.tag circle{fill:#09232e;stroke:#e9f3e8;stroke-width:1.5}.tag text{fill:#fff;font:bold 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}.airflow{fill:none;stroke:#79ded0;stroke-width:5;stroke-dasharray:8 7;stroke-linecap:round}.seal{stroke:#ffd28d;stroke-width:7;stroke-linecap:round}#tongue-root,#soft-up,#glottis-closed,#airflow{display:none}
+.light .skin{fill:#bdd3d0;stroke:#426b70}.light .nose,.light .mouth,.light .pharynx,.light .airway{fill:#e0f0ee;stroke:#087b78}.light .foodway{fill:#e4dbe0;stroke:#896773}.light .tag circle{fill:#173a48}.light .ear,.light .tube{stroke:#8e623c}
+</style><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#79ded0"/></marker><pattern id="air-hatch-palate-down" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="var(--draft-air)" opacity=".62" stroke-width="1.4"/></pattern><marker id="draft-arrow-palate-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--draft-air)"/></marker></defs>
+<!-- Outer profile and neck. The brow, nose, lips and chin are distinct silhouettes. -->
+<path class="skin" d="M213 29 C151 24 99 61 77 112 L71 139 L49 161 L66 176 Q68 183 60 188 C53 193 50 198 57 200 Q61 201 66 202 C58 204 51 207 56 213 C60 218 69 217 72 225 C58 243 64 267 78 276 Q89 290 112 301 C151 316 193 303 215 328 C228 343 225 358 225 382 L225 544 L348 544 L344 362 C351 320 360 251 344 193 C334 97 282 38 213 29Z"/>
+<!-- Cranial base and hard palate frame -->
+<path class="bone" d="M104 100 Q169 63 246 96 Q274 110 280 147 L258 154 Q220 134 177 137 L109 138Z"/>
+<path class="nose" d="M73 159 Q106 130 156 137 L244 145 Q270 151 278 174 L277 201 L252 210 Q238 186 207 185 L111 186 L78 180Z"/>
+<path d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172" fill="none" stroke="#5a9d9d" stroke-width="4" stroke-linecap="round"/>
+<!-- Hard palate is a firm horizontal partition; the posterior soft palate is separate. -->
+<path class="bone" d="M91 188 Q165 186 220 185 L230 194 Q156 199 92 199Z"/>
+<path class="mouth" d="M76 219 Q122 205 196 203 L234 205 Q256 220 261 253 L256 313 Q227 318 199 303 L119 292 Q82 272 76 250Z"/>
+
+
+<path class="tongue" d="M85 261 Q112 229 156 230 Q208 218 231 236 Q244 241 251 252 Q255 262 246 286 Q249 306 264 327 Q238 327 224 314 Q199 298 170 302 Q119 305 87 284Z"/>
+<!-- Nasopharynx and oropharynx share a posterior vertical space. -->
+<path class="pharynx" d="M279 169 Q302 174 309 195 L311 278 Q307 313 298 348 L277 357 Q276 316 269 287 Q282 267 282 248 Q292 219 279 205Z"/>
+<!-- Epiglottis lies above the glottis, beside the tongue root. -->
+<path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
+<!-- The laryngeal air path is anterior (left); the esophagus is posterior (right). -->
+<path class="organ" d="M265 345 Q277 332 294 341 L313 366 L310 420 L274 420 L258 382Z"/>
+<path class="airway" d="M272 389 L297 389 L307 540 L277 540Z"/>
+<path class="foodway" d="M319 365 Q334 356 344 373 L341 540 L313 540 L315 417Z"/>
+<path fill="#173a48" d="M273 359 Q287 355 303 359 L297 389 H272Z"/>
+<g id="glottis-open">
+ <path d="M268 370 L279 374 M297 374 L306 370" fill="none" stroke="#f2c6aa" stroke-linecap="round" stroke-width="7"/>
+ 
+</g>
+
+<!-- The auditory tube opening is on the lateral nasopharyngeal wall: symbol only. -->
+<circle cx="297" cy="187" r="5" fill="#f0cc9e"/><path class="tube" d="M298 187 Q336 167 351 137"/>
+<g transform="translate(361 117)"><circle r="35" fill="var(--ear-fill)" stroke="var(--draft-seal)" stroke-width="2"/><path class="ear" d="M-8 -21 Q15 -18 15 0 Q15 16 1 21 M-4 -17 Q6 -8 1 0 Q-5 9 -2 15 M17 -18 L17 20"/></g>
+<path class="soft" d="M229 190 C247 193 261 208 263 226 Q264 242 252 254 Q245 258 240 248 Q246 241 246 228 Q241 214 229 205Z"/>
+ <path d="M241 247 Q247 249 252 254" stroke="var(--draft-seal)" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <path d="M95 168 Q185 153 257 167 Q293 174 297 208 Q301 259 282 303" fill="none" stroke="var(--draft-air)" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#draft-arrow-palate-down)"/>
+<path class="pin-line" d="M101 130 L105 160"/><g transform="translate(100 118)"><circle class="pin" r="12"/><text class="pin-text" y=".7">1</text></g><path class="pin-line" d="M228 265 L242 252"/><g transform="translate(219 273)"><circle class="pin" r="12"/><text class="pin-text" y=".7">2</text></g><path class="pin-line" d="M328 240 L300 239"/><g transform="translate(340 240)"><circle class="pin" r="12"/><text class="pin-text" y=".7">3</text></g><path class="pin-line" d="M333 372 L305 372"/><g transform="translate(345 372)"><circle class="pin" r="12"/><text class="pin-text" y=".7">4</text></g></svg><ol class="legend"><li><span>1</span>코안</li><li><span>2</span>연구개·혀 접촉</li><li><span>3</span>열린 코 쪽 길</li><li><span>4</span>열린 성문</li></ol></article><article class="wide"><h2>발살바와 프렌젤 비교</h2><svg class="comparison" xmlns="http://www.w3.org/2000/svg" viewBox="46 10 352 278" role="img" aria-label="발살바는 폐에서 공기를 올리고 프렌젤은 혀로 입안 공기를 밉니다">
+<defs><marker id="cmp-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--draft-air)"/></marker><marker id="cmp-force" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--draft-seal)"/></marker></defs>
+<path class="divider" d="M222 20 V280"/>
+<g transform="translate(2 0)"><path class="body" d="M132 19 Q94 14 79 35 Q73 44 71 60 L60 74 L73 81 L70 89 L76 99 Q80 112 98 111 L101 129 Q80 135 68 156 Q52 194 53 234 L58 278 H165 Q176 242 168 201 Q166 157 141 137 L141 116 Q165 95 166 64 Q165 24 132 19Z"/>
+<path class="cavity" d="M75 77 Q101 67 123 71 Q136 76 135 89 L128 117 L124 173 H108 L111 118 Q113 102 103 97 H80Z"/>
+<path class="lung" d="M106 149 Q76 144 68 185 Q61 221 74 227 Q95 232 108 215 L110 157Z M124 151 Q143 148 153 177 Q167 214 153 226 Q134 232 121 215 L118 159Z"/>
+<path class="tongue" d="M79 96 Q96 87 113 95 Q120 101 120 109 Q105 105 84 103Z"/>
+<path class="rest" d="M67 250 Q114 267 155 249"/>
+<path class="ear" d="M141 75 L155 63"/><circle class="ear" cx="159" cy="58" r="7"/>
+<path class="seal" d="M110 126 h4 m8 0 h5"/>
+<path class="flow" d="M94 198 Q105 170 115 154 L119 118 Q128 90 139 79 L154 63"/>
+<path class="abdomen-before" d="M161 212 Q184 243 171 278"/><path class="force" d="M179 249 L147 249 Q130 249 122 226"/><path class="belly-wall" d="M163 213 Q154 239 157 266"/>
+</g><g transform="translate(222 0)"><path class="body" d="M132 19 Q94 14 79 35 Q73 44 71 60 L60 74 L73 81 L70 89 L76 99 Q80 112 98 111 L101 129 Q80 135 68 156 Q52 194 53 234 L58 278 H165 Q176 242 168 201 Q166 157 141 137 L141 116 Q165 95 166 64 Q165 24 132 19Z"/>
+<path class="cavity" d="M75 77 Q101 67 123 71 Q136 76 135 89 L128 117 L124 173 H108 L111 118 Q113 102 103 97 H80Z"/>
+<path class="lung" d="M106 149 Q76 144 68 185 Q61 221 74 227 Q95 232 108 215 L110 157Z M124 151 Q143 148 153 177 Q167 214 153 226 Q134 232 121 215 L118 159Z"/>
+<path class="tongue" d="M79 96 Q96 87 113 95 Q120 101 120 109 Q105 105 84 103Z"/>
+<path class="rest" d="M67 250 Q114 267 155 249"/>
+<path class="ear" d="M141 75 L155 63"/><circle class="ear" cx="159" cy="58" r="7"/>
+<path class="seal" d="M110 126 h17"/><path class="belly-wall" d="M162 213 Q170 239 165 266"/>
+<path class="force" d="M98 107 L102 94"/>
+<path class="flow" d="M106 89 Q129 85 140 77 L154 63"/>
+</g></svg>
+<div class="pair">
+<section><h3>발살바</h3><ul><li>배가 폐 공기를 밂</li><li>성문 열림</li><li>배가 안으로 이동</li></ul></section>
+<section><h3>프렌젤</h3><ul><li>혀가 공기를 밂</li><li>성문 닫힘</li><li>배는 가만히</li></ul></section>
+</div></article></div>
+<script>
+const theme = document.getElementById('theme');
+theme.addEventListener('click', () => {
+ const light = document.documentElement.dataset.theme !== 'light';
+ document.documentElement.dataset.theme = light ? 'light' : 'dark';
+ theme.setAttribute('aria-pressed', String(light));
+ theme.textContent = light ? '어두운 화면' : '밝은 화면';
+ document.querySelectorAll('.section-diagram').forEach(diagram => diagram.classList.toggle('light', light));
+});
+</script></main></body></html>

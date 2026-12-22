@@ -1,0 +1,24 @@
+{
+  "about": "Cue catalog. Voice files are public/audio/voice/<id>.wav, made by scripts/build-voice.py from the text below. Tones are public/audio/tones/<tone>.wav, made by scripts/build-sounds.mjs. Vibration patterns are milliseconds on/off.",
+  "cues": {
+    "prep": { "text": "준비 호흡. 천천히, 편하게 숨 쉬세요.", "tone": "soft", "vibrate": [] },
+    "inhale": { "text": "들이쉬기", "tone": "soft", "vibrate": [] },
+    "exhale": { "text": "내쉬기", "tone": "soft", "vibrate": [] },
+    "rest": { "text": "쉬기. 편하게 쉬세요.", "tone": "soft", "vibrate": [] },
+    "before-hold-10": { "text": "십 초 뒤에 참기.", "tone": "soft", "vibrate": [] },
+    "count-3": { "text": "셋", "tone": "tick", "vibrate": [60] },
+    "count-2": { "text": "둘", "tone": "tick", "vibrate": [60] },
+    "count-1": { "text": "하나", "tone": "tick", "vibrate": [60] },
+    "hold-start": { "text": "참기 시작.", "tone": "high", "vibrate": [250] },
+    "left-60": { "text": "일 분 남았어요.", "tone": "soft", "vibrate": [] },
+    "left-30": { "text": "삼십 초 남았어요.", "tone": "soft", "vibrate": [] },
+    "left-10": { "text": "십 초.", "tone": "soft", "vibrate": [80, 120, 80] },
+    "breathe": { "text": "숨 쉬세요.", "tone": "double", "vibrate": [400, 150, 400] },
+    "recovery": { "text": "회복 호흡. 크고 천천히.", "tone": "soft", "vibrate": [] },
+    "finish": { "text": "끝났어요. 천천히 숨 쉬며 쉬세요.", "tone": "end", "vibrate": [200, 100, 200] },
+    "paused": { "text": "멈췄어요. 편하게 숨 쉬세요.", "tone": "soft", "vibrate": [200] },
+    "tick": { "text": "", "tone": "tick", "vibrate": [40] }
+  },
+  "tones": ["soft", "tick", "high", "double", "end"],
+  "ambient": "ambient-water"
+}

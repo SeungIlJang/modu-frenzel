@@ -1,0 +1,306 @@
+{
+ "overview": {
+  "title": "전체 구조",
+  "caption": "코안, 입안, 목 안쪽은 하나로 이어진 공기 공간이에요. 귀로 가는 관은 코 뒤 공간 옆벽에서 시작해요.",
+  "labels": [
+   "nasal",
+   "hard-palate",
+   "soft-palate",
+   "mouth",
+   "tongue",
+   "pharynx",
+   "tube",
+   "epiglottis",
+   "glottis-open",
+   "trachea",
+   "esophagus",
+   "larynx",
+   "ear"
+  ]
+ },
+ "valsalva": {
+  "title": "발살바",
+  "caption": "숨길 문(성문)이 열린 채 가슴과 배의 힘으로 폐의 공기를 위로 밀어요.",
+  "glottis": "open",
+  "nose": "plugged",
+  "flow": "lungs",
+  "labels": [
+   "nose-plugged",
+   "glottis-open",
+   "trachea",
+   "tube",
+   "ear"
+  ]
+ },
+ "frenzel": {
+  "title": "프렌젤",
+  "caption": "숨길 문(성문)을 닫고 혀뿌리로 위쪽 공기를 눌러 귀로 보내요. 폐의 공기는 쓰지 않아요.",
+  "glottis": "closed",
+  "tongue": "chosen",
+  "root": "up",
+  "nose": "plugged",
+  "larynx": "up",
+  "trapped": true,
+  "pressure": true,
+  "flow": "ear",
+  "labels": [
+   "nose-plugged",
+   "contact",
+   "tongue-root",
+   "glottis-closed",
+   "tube",
+   "ear"
+  ]
+ },
+ "compare": {
+  "title": "발살바와 프렌젤 비교",
+  "caption": "발살바는 가슴과 배가 폐의 공기를 밀고, 프렌젤은 혀와 목이 성문 위의 공기만 밀어요.",
+  "figure": "compare",
+  "labels": [
+   "cmp-v-title",
+   "cmp-f-title",
+   "cmp-v-push",
+   "cmp-v-glottis",
+   "cmp-v-belly",
+   "cmp-f-push",
+   "cmp-f-glottis",
+   "cmp-f-belly"
+  ]
+ },
+ "depth": {
+  "title": "깊어지면 폐가 작아져요",
+  "caption": "깊이 내려갈수록 물이 몸을 눌러 폐 속 공기가 줄어요. 폐의 공기로 미는 발살바가 점점 어려워지는 까닭이에요.",
+  "figure": "depth",
+  "labels": [
+   "depth-surface",
+   "depth-mid",
+   "depth-deep"
+  ]
+ },
+ "signals": {
+  "title": "밖에서 보이는 신호",
+  "caption": "거울로 볼 곳은 세 군데예요. 배는 조용하고, 목울대는 살짝 올라가고, 콧방울은 살짝 부풀 수 있어요.",
+  "figure": "signals",
+  "labels": [
+   "sig-nose",
+   "sig-larynx",
+   "sig-belly"
+  ]
+ },
+ "glottis-open": {
+  "title": "성문 열림",
+  "caption": "숨길 문(성문)이 열려 있으면 폐와 목 안쪽의 공기가 오가요.",
+  "glottis": "open",
+  "flow": "nose",
+  "labels": [
+   "epiglottis",
+   "glottis-open",
+   "trachea"
+  ]
+ },
+ "glottis-closed": {
+  "title": "성문 닫힘",
+  "caption": "숨을 참을 때처럼 숨길 문(성문)을 닫으면 폐의 공기가 위로 올라오지 않아요.",
+  "glottis": "closed",
+  "inset": "glottis",
+  "labels": [
+   "epiglottis",
+   "glottis-closed",
+   "trachea"
+  ]
+ },
+ "palate-up": {
+  "title": "연구개 올라감",
+  "caption": "말랑한 입천장(연구개)이 올라가면 코 뒤 공간이 막혀 입으로만 공기가 지나요.",
+  "palate": "up",
+  "lips": "open",
+  "flow": "mouth",
+  "inset": "palate",
+  "labels": [
+   "nasal",
+   "soft-palate",
+   "mouth",
+   "pharynx"
+  ]
+ },
+ "palate-neutral": {
+  "title": "연구개 중립",
+  "caption": "말랑한 입천장(연구개)이 힘을 빼고 내려와 있으면 코와 입 양쪽 길이 모두 열려요. 프렌젤은 이 상태에서 해요.",
+  "palate": "neutral",
+  "labels": [
+   "nasal",
+   "soft-palate",
+   "mouth",
+   "pharynx",
+   "tube"
+  ]
+ },
+ "palate-down": {
+  "title": "연구개 내려감",
+  "caption": "말랑한 입천장(연구개)이 혀 뒤에 닿으면 입쪽 길이 막히고 코로만 숨을 쉬어요.",
+  "palate": "down",
+  "flow": "nose",
+  "labels": [
+   "nasal",
+   "palate-contact",
+   "nasopharynx",
+   "glottis-open"
+  ]
+ },
+ "tongue-t": {
+  "title": "혀 앞쪽으로 막기",
+  "caption": "혀 앞부분이 윗니 뒤 입천장에 넓게 닿아요. 그 뒤의 입안부터 코안까지가 하나의 갇힌 공간이 돼요.",
+  "glottis": "closed",
+  "tongue": "t",
+  "nose": "plugged",
+  "trapped": true,
+  "labels": [
+   "nose-plugged",
+   "contact",
+   "soft-palate",
+   "tube",
+   "glottis-closed"
+  ]
+ },
+ "tongue-k": {
+  "title": "혀 가운데로 막기",
+  "caption": "혀 가운데가 둥글게 올라와 입천장에 넓게 닿아요. 닿은 곳 앞의 입안은 갇힌 공간에서 빠져요.",
+  "glottis": "closed",
+  "tongue": "k",
+  "nose": "plugged",
+  "trapped": true,
+  "labels": [
+   "nose-plugged",
+   "contact",
+   "soft-palate",
+   "tube",
+   "glottis-closed"
+  ]
+ },
+ "tongue-back": {
+  "title": "혀 뒤쪽으로 막기",
+  "caption": "혀 뒤가 말랑한 입천장(연구개)에 닿아요. 입안은 빠지고 목 안쪽과 코안만 갇힌 공간으로 남아요.",
+  "glottis": "closed",
+  "tongue": "back",
+  "nose": "plugged",
+  "trapped": true,
+  "labels": [
+   "nose-plugged",
+   "contact",
+   "soft-palate",
+   "tube",
+   "glottis-closed"
+  ]
+ },
+ "root-before": {
+  "title": "혀뿌리 올리기 전",
+  "caption": "숨길 문(성문)을 닫고 혀뿌리와 목울대는 편하게 둔 상태예요.",
+  "glottis": "closed",
+  "labels": [
+   "tongue-root",
+   "glottis-closed",
+   "larynx"
+  ]
+ },
+ "root-after": {
+  "title": "혀뿌리 올린 후",
+  "caption": "혀뿌리가 뒤위로 올라가면 목울대도 함께 조금 올라가요. 점선은 올리기 전 자리예요.",
+  "glottis": "closed",
+  "root": "up",
+  "larynx": "up",
+  "inset": "root",
+  "labels": [
+   "tongue-root",
+   "glottis-closed",
+   "larynx-up"
+  ]
+ },
+ "sequence-1": {
+  "title": "코 막고 성문 닫기",
+  "caption": "코를 막고 숨길 문(성문)을 닫으면 공기 공간의 위아래 출구가 막혀요.",
+  "glottis": "closed",
+  "nose": "plugged",
+  "labels": [
+   "nose-plugged",
+   "glottis-closed"
+  ]
+ },
+ "sequence-2": {
+  "title": "혀로 막기",
+  "caption": "고른 위치에서 혀로 입천장을 막아요. 이제 공기가 갇힌 공간의 경계가 모두 정해졌어요.",
+  "glottis": "closed",
+  "tongue": "chosen",
+  "nose": "plugged",
+  "trapped": true,
+  "labels": [
+   "nose-plugged",
+   "contact",
+   "glottis-closed",
+   "tube"
+  ]
+ },
+ "sequence-3": {
+  "title": "혀뿌리로 밀기",
+  "caption": "혀뿌리가 올라가며 갇힌 공간이 좁아지고 압력이 올라가요. 목울대도 함께 올라가요.",
+  "glottis": "closed",
+  "tongue": "chosen",
+  "root": "up",
+  "nose": "plugged",
+  "larynx": "up",
+  "trapped": true,
+  "pressure": true,
+  "labels": [
+   "nose-plugged",
+   "contact",
+   "tongue-root",
+   "larynx-up",
+   "glottis-closed"
+  ]
+ },
+ "sequence-4": {
+  "title": "공기가 귀 쪽으로",
+  "caption": "높아진 압력으로 귀로 가는 관이 열리면 공기가 가운데귀로 들어가 고막을 바깥쪽으로 밀 수 있어요.",
+  "glottis": "closed",
+  "tongue": "chosen",
+  "root": "up",
+  "nose": "plugged",
+  "larynx": "up",
+  "trapped": true,
+  "pressure": true,
+  "flow": "ear",
+  "ear": "pushed",
+  "labels": [
+   "contact",
+   "tongue-root",
+   "tube",
+   "eardrum"
+  ]
+ },
+ "test-exhale": {
+  "title": "숨을 다 내쉰 상태",
+  "caption": "숨을 편하게 내쉰 뒤 프렌젤을 해 봐요. 폐 공기에 기대지 않아도 되는지 확인해요.",
+  "figure": "poses",
+  "pose": "exhale",
+  "labels": [
+   "pose-exhale"
+  ]
+ },
+ "test-belly": {
+  "title": "배를 당긴 상태",
+  "caption": "배를 살짝 당긴 채로 해 봐요. 배가 밀지 않아도 되는지 확인해요.",
+  "figure": "poses",
+  "pose": "belly",
+  "labels": [
+   "pose-belly"
+  ]
+ },
+ "test-head": {
+  "title": "머리를 낮춘 자세",
+  "caption": "의자에 앉아 상체를 숙이고 머리를 편하게 내려요. 물속에서 머리가 아래로 가는 자세와 비슷해요.",
+  "figure": "poses",
+  "pose": "head",
+  "labels": [
+   "pose-head"
+  ]
+ }
+}

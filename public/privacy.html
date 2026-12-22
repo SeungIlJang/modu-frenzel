@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개인정보처리방침 · 모두의 프다-프렌젤연습</title>
+<style>
+:root{color-scheme:light dark;--bg:#f1f6f3;--surface:#fff;--ink:#18313c;--muted:#375760;--line:#8aa6ad;--air:#087f7b}
+@media (prefers-color-scheme:dark){:root{--bg:#071b27;--surface:#102b37;--ink:#edf6f4;--muted:#b8cbd0;--line:#557b87;--air:#76d5ca}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+main{max-width:720px;margin:auto;padding:32px 20px 64px}
+h1{font-size:26px;line-height:1.3;margin:0 0 6px}h2{font-size:19px;margin:32px 0 8px;color:var(--air)}
+.meta{color:var(--muted);margin:0 0 20px}.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}th{white-space:nowrap}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>개인정보처리방침</h1>
+<p class="meta">모두의 프다-프렌젤연습 · 시행일 2026년 12월 18일</p>
+
+<div class="box"><strong>한 줄 요약</strong><br>이 앱은 서버도 로그인도 없습니다. 연습 기록, 설정, 카메라 영상은 이 기기 밖으로 나가지 않습니다. 개인정보를 모으거나 다른 곳에 넘기지 않습니다.</div>
+
+<h2>1. 모으는 정보</h2>
+<p>없습니다. 회원가입, 로그인, 광고, 사용 통계, 오류 보고 도구를 쓰지 않습니다. 이름, 연락처, 기기 식별자, 위치를 묻거나 읽지 않습니다.</p>
+
+<h2>2. 기기에만 저장하는 것</h2>
+<ul>
+<li>프렌젤 단계 진행, 고른 혀 위치, 반복 연습 횟수와 날짜</li>
+<li>숨참기 최대 기록, 고친 표, 숨참기 결과(회차, 참은 시간, 수축 시점)</li>
+<li>안내 소리·화면·알림 설정, 첫 실행 안전 확인 날짜</li>
+</ul>
+<p>이 정보는 앱 저장 공간(Android SharedPreferences, iOS UserDefaults, 웹에서는 브라우저 저장소)에만 있습니다. 설정 → "기록 모두 지우기"를 누르거나 앱을 지우면 함께 지워집니다. Android 앱은 구글 자동 백업을 쓰지 않습니다. iPhone은 사용자가 직접 하는 기기 전체 백업(iCloud, 컴퓨터)에만 함께 들어갈 수 있습니다.</p>
+
+<h2>3. 카메라와 영상</h2>
+<ul>
+<li>"거울로 확인" 화면에서 "카메라 켜기"를 누를 때만 전면 카메라를 켭니다. 소리는 녹음하지 않으며 마이크 권한을 묻지 않습니다.</li>
+<li>화면을 떠나거나 앱이 뒤로 가면 카메라를 바로 끕니다.</li>
+<li>찍은 영상(최대 30초)은 기기 메모리에만 있다가, 결과 화면을 떠나면 지워집니다.</li>
+<li>"공유하거나 저장하기"를 누를 때만 앱 임시 폴더에 파일을 만들어 기기의 공유 창으로 넘기고, 공유 창을 닫으면 그 파일을 지웁니다. 앱을 시작할 때도 남은 임시 파일을 지웁니다.</li>
+<li>공유 창에서 사용자가 고른 곳(사진 앱, 파일, 메신저 등)으로 보낸 뒤의 처리는 그 앱의 방침을 따릅니다.</li>
+<li>앱은 영상을 분석하지 않고, 귀가 열렸는지 판단하지 않습니다.</li>
+</ul>
+
+<h2>4. 알림</h2>
+<p>"자기 전 알림"을 켜면 기기 안에서 매일 한 번 알림을 예약합니다. 알림 권한은 이 기능을 켤 때만 묻습니다. 알림 내용은 기기 밖으로 보내지 않습니다.</p>
+
+<h2>5. 인터넷 연결</h2>
+<p>앱은 시작할 때 새 화면 버전이 있는지 확인하고 받기 위해 GitHub Pages(<span id="site">이 문서가 있는 사이트</span>)의 파일을 읽습니다. 이때 기기의 기록이나 개인정보는 보내지 않습니다. 다만 인터넷 요청의 특성상 접속 IP 주소 같은 정보가 GitHub의 서버 기록에 남을 수 있으며, 이는 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub 개인정보 처리방침</a>을 따릅니다. 이 밖의 연습 기능은 인터넷 없이 동작합니다.</p>
+
+<h2>6. 앱이 쓰는 권한</h2>
+<table>
+<tr><th>카메라</th><td>거울 화면에서 얼굴과 목을 비추기. 누를 때만 요청합니다.</td></tr>
+<tr><th>알림</th><td>자기 전 알림. 켤 때만 요청합니다.</td></tr>
+<tr><th>사진 추가(iPhone)</th><td>공유 창에서 "동영상 저장"을 고를 때만 기기가 묻습니다. 사진을 읽지는 않습니다.</td></tr>
+<tr><th>포그라운드 서비스·진동·화면 켜짐 유지(Android)</th><td>숨참기·반복 연습 중 화면이 꺼져도 안내 소리와 진동을 이어 가기. 그동안 알림창에 "훈련 중"이 보입니다. 따로 묻지 않는 권한입니다.</td></tr>
+<tr><th>인터넷</th><td>새 화면 버전 확인(5항).</td></tr>
+</table>
+
+<h2>7. 아동</h2>
+<p>이 앱은 개인정보를 모으지 않으므로 나이에 따라 다르게 처리하는 정보가 없습니다. 숨참기 연습은 어린이 혼자 하지 않도록 보호자가 함께해 주세요.</p>
+
+<h2>8. 건강 관련 안내</h2>
+<p>이 앱은 강습을 대신하지 않고, 의학적 조언이 아닙니다. 기록은 사용자가 스스로 연습을 돌아보는 용도이며 건강 상태를 판단하지 않습니다.</p>
+
+<h2>9. 바뀔 때</h2>
+<p>이 방침이 바뀌면 이 페이지의 내용과 시행일을 고칩니다. 정보를 모으는 방식이 생기는 변경이라면 앱 안에서 먼저 알립니다.</p>
+
+<h2>10. 문의</h2>
+<p>앱 스토어의 이 앱 페이지에 있는 개발자 연락처로 문의해 주세요.</p>
+</main>
+<script>document.getElementById('site').textContent=location.origin+location.pathname.replace(/privacy\.html$/,'')</script>
+</body>
+</html>

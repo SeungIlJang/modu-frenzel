@@ -1,0 +1,63 @@
+{
+ "init": "window.__off=+sessionStorage.getItem('__off')||0;{const r=Date.now.bind(Date);Date.now=()=>r()+window.__off}\nwindow.__skip=s=>{window.__off+=s*1000;sessionStorage.setItem('__off',window.__off)}\nwindow.__wait=ms=>new Promise(r=>setTimeout(r,ms))\nwindow.__click=async t=>{let b;for(let i=0;i<30&&!b;i++){b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t);if(!b)await window.__wait(100)}if(!b)throw new Error('no button \"'+t+'\" at '+location.hash+': '+document.body.innerText.slice(0,200));b.click();await window.__wait(600)}\nwindow.__tap=async()=>{const m=document.querySelector('main.session');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));await window.__wait(250)}\nwindow.__expect=async t=>{for(let i=0;i<20;i++){if(document.body.innerText.includes(t))return;await window.__wait(100)}throw new Error('missing \"'+t+'\" at '+location.hash+': '+document.body.innerText.replace(/\\s+/g,' ').slice(0,300))}\nwindow.__startTable=async k=>{location.hash='#/breath/table/'+k;await window.__wait(600);await window.__click(k==='prep'?'시작하기':'이 표로 시작');await window.__click('확인하고 시작');await window.__expect('준비 호흡')}\n{const g=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);if(g)navigator.mediaDevices.getUserMedia=async c=>{if(window.__deny){const e=new Error('denied');e.name='NotAllowedError';throw e}const s=await g(c);window.__stream=s;return s}}",
+ "seed": "fixtures/sample-db.json",
+ "browserArgs": [
+  "--use-fake-device-for-media-stream",
+  "--use-fake-ui-for-media-stream"
+ ],
+ "grant": [
+  "videoCapture"
+ ],
+ "routes": [
+  {
+   "name": "mirror-intro",
+   "path": "/mirror",
+   "setup": "await __expect('전면 카메라를 써요');await __expect('마이크 권한은 묻지 않아요');if(window.__stream)throw new Error('camera opened before asking')"
+  },
+  {
+   "name": "mirror-live",
+   "path": "/mirror",
+   "setup": "await __click('카메라 켜기');await __expect('짧은 영상 찍기');await __wait(800);const v=document.querySelector('video');if(!v||!v.videoWidth)throw new Error('no picture');if(window.__stream.getAudioTracks().length)throw new Error('audio track');await __click('목울대');await __expect('목 앞 튀어나온 곳')"
+  },
+  {
+   "name": "mirror-denied",
+   "path": "/mirror",
+   "setup": "window.__deny=true;await __click('카메라 켜기');await __expect('카메라 권한이 꺼져 있어요');await __expect('다른 연습은 모두 그대로');await __click('프렌젤로 돌아가기');if(!location.hash.endsWith('/frenzel'))throw new Error(location.hash)"
+  },
+  {
+   "name": "mirror-hidden",
+   "path": "/mirror",
+   "setup": "await __click('카메라 켜기');await __expect('짧은 영상 찍기');Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));await __wait(600);delete document.visibilityState;await __expect('카메라를 껐어요');if(window.__stream.getTracks().some(t=>t.readyState!=='ended'))throw new Error('camera still on');await __click('카메라 다시 켜기');await __expect('짧은 영상 찍기')"
+  },
+  {
+   "name": "mirror-leave",
+   "path": "/mirror",
+   "setup": "await __click('카메라 켜기');await __expect('짧은 영상 찍기');location.hash='#/records';await __wait(600);if(window.__stream.getTracks().some(t=>t.readyState!=='ended'))throw new Error('camera still on after leaving')"
+  },
+  {
+   "name": "mirror-record",
+   "path": "/mirror",
+   "setup": "await __click('카메라 켜기');await __expect('짧은 영상 찍기');await __click('짧은 영상 찍기 (최대 30초)');await __expect('녹화 중');await __wait(2200);await __click('녹화 끝내기');await __expect('공유하거나 저장하기');await __expect('떠나면 지워져요');const v=document.querySelector('video.clip');if(!v||!v.src.startsWith('blob:'))throw new Error('no clip');if(window.__stream.getTracks().some(t=>t.readyState!=='ended'))throw new Error('camera on in result')"
+  },
+  {
+   "name": "mirror-cleared",
+   "path": "/mirror",
+   "setup": "await __click('카메라 켜기');await __expect('짧은 영상 찍기');await __click('짧은 영상 찍기 (최대 30초)');await __wait(1500);await __click('녹화 끝내기');await __expect('공유하거나 저장하기');await __click('다시 찍기');location.hash='#/mirror/result';await __wait(600);await __expect('남아 있는 영상이 없어요')"
+  },
+  {
+   "name": "mirror-limit",
+   "path": "/mirror",
+   "setup": "await __click('카메라 켜기');await __expect('짧은 영상 찍기');await __click('짧은 영상 찍기 (최대 30초)');await __wait(1200);__skip(31);await __wait(1500);await __expect('공유하거나 저장하기');await __expect('30초')"
+  },
+  {
+   "name": "mirror-record-hidden",
+   "path": "/mirror",
+   "setup": "await __click('카메라 켜기');await __expect('짧은 영상 찍기');await __click('짧은 영상 찍기 (최대 30초)');await __wait(1500);Object.defineProperty(document,'visibilityState',{value:'hidden',configurable:true});document.dispatchEvent(new Event('visibilitychange'));await __wait(600);delete document.visibilityState;await __wait(600);await __expect('공유하거나 저장하기')"
+  },
+  {
+   "name": "settings-reminder",
+   "path": "/settings",
+   "setup": "await __expect('자기 전 알림');await __expect('켜면 그때 알림 권한을 물어요');const c=[...document.querySelectorAll('input[type=checkbox]')].find(i=>i.closest('label').textContent.includes('자기 전'));c.click();await __wait(500);await __expect('앱으로 설치했을 때만');if(c.checked)throw new Error('stays on without support')"
+  }
+ ]
+}

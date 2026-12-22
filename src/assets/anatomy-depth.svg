@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 330" role="img" aria-labelledby="depth-title depth-desc">
+<title id="depth-title">깊어질수록 폐가 작아지는 개념도</title><desc id="depth-desc">세 칸의 몸통 그림. 수면 가까이에서는 폐가 크고, 조금 깊은 곳과 더 깊은 곳으로 갈수록 바깥에서 누르는 화살표가 늘고 폐가 작아진다. 크기는 개념을 보이기 위한 것이며 실제 비율이 아니다.</desc>
+<defs><style>
+.water{fill:var(--a-water,#0f3a4f)}.water-deep{fill:var(--a-water-deep,#0a2a3b)}.wave{fill:none;stroke:var(--a-air,#79ded0);stroke-width:3;stroke-linecap:round}.body{fill:var(--a-skin,#52777e);stroke:var(--a-skin-line,#a7c7bd);stroke-width:2.5}.lung{fill:var(--a-lung,#35636d);stroke:var(--a-skin-line,#a7c7bd);stroke-width:2}.airway{fill:none;stroke:var(--a-cavity-line,#86d0c8);stroke-width:5;stroke-linecap:round}.press{fill:none;stroke:var(--a-ink,#edf6f4);stroke-width:4;stroke-linecap:round}
+</style>
+<marker id="depth-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--a-ink,#edf6f4)"/></marker>
+<g id="torso"><circle class="body" cx="0" cy="-92" r="21"/><path class="body" d="M-10 -72 H10 L12 -64 Q44 -62 50 -44 L54 46 Q54 70 36 76 H-36 Q-54 70 -54 46 L-50 -44 Q-44 -62 -12 -64Z"/><path class="airway" d="M0 -66 V-36"/></g>
+<path id="lungs" class="lung" d="M-5 -36 Q-38 -40 -40 -2 Q-42 34 -20 38 Q-5 38 -5 14Z M5 -36 Q38 -40 40 -2 Q42 34 20 38 Q5 38 5 14Z"/>
+</defs>
+<rect class="water" x="0" y="44" width="140" height="286"/>
+<rect class="water" x="140" y="44" width="140" height="286" opacity=".75"/><rect class="water-deep" x="140" y="44" width="140" height="286" opacity=".5"/>
+<rect class="water-deep" x="280" y="44" width="140" height="286"/>
+<path class="wave" d="M4 44 Q21 34 38 44 T72 44 T106 44 T140 44 T174 44 T208 44 T242 44 T276 44 T310 44 T344 44 T378 44 T416 44"/>
+<g transform="translate(70 172) scale(.86)"><use href="#torso"/><use href="#lungs"/></g>
+<g transform="translate(210 172) scale(.86)"><use href="#torso"/><use href="#lungs" transform="translate(0 -2) scale(.74)"/>
+ <path class="press" marker-end="url(#depth-arrow)" d="M-80 -6 H-62"/><path class="press" marker-end="url(#depth-arrow)" d="M80 -6 H62"/></g>
+<g transform="translate(350 172) scale(.86)"><use href="#torso"/><use href="#lungs" transform="translate(0 -6) scale(.52)"/>
+ <path class="press" marker-end="url(#depth-arrow)" d="M-80 -34 H-62"/><path class="press" marker-end="url(#depth-arrow)" d="M-82 6 H-62"/><path class="press" marker-end="url(#depth-arrow)" d="M-80 44 H-62"/><path class="press" marker-end="url(#depth-arrow)" d="M80 -34 H62"/><path class="press" marker-end="url(#depth-arrow)" d="M82 6 H62"/><path class="press" marker-end="url(#depth-arrow)" d="M80 44 H62"/></g>
+</svg>

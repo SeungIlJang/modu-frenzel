@@ -1,0 +1,39 @@
+{
+ "init": "window.__off=+sessionStorage.getItem('__off')||0;{const r=Date.now.bind(Date);Date.now=()=>r()+window.__off}\nwindow.__skip=s=>{window.__off+=s*1000;sessionStorage.setItem('__off',window.__off)}\nwindow.__wait=ms=>new Promise(r=>setTimeout(r,ms))\nwindow.__click=async t=>{let b;for(let i=0;i<30&&!b;i++){b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t);if(!b)await window.__wait(100)}if(!b)throw new Error('no button \"'+t+'\" at '+location.hash+': '+document.body.innerText.slice(0,200));b.click();await window.__wait(600)}\nwindow.__tap=async()=>{const m=document.querySelector('main.session');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));await window.__wait(250)}\nwindow.__expect=async t=>{for(let i=0;i<20;i++){if(document.body.innerText.includes(t))return;await window.__wait(100)}throw new Error('missing \"'+t+'\" at '+location.hash+': '+document.body.innerText.replace(/\\s+/g,' ').slice(0,300))}\nwindow.__startTable=async k=>{location.hash='#/breath/table/'+k;await window.__wait(600);await window.__click(k==='prep'?'시작하기':'이 표로 시작');await window.__click('확인하고 시작');await window.__expect('준비 호흡')}",
+ "seed": "fixtures/sample-db.json",
+ "routes": [
+  {
+   "name": "home-data",
+   "path": "/",
+   "setup": "await __expect('120번');await __expect('5일');await __expect('2:06');await __expect('3 / 7')"
+  },
+  {
+   "name": "records-data",
+   "path": "/records",
+   "setup": "await __expect('120');await __expect('목록으로 보기')"
+  },
+  {
+   "name": "closed-resume",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(65);await __wait(5600)",
+   "after": "await __expect('멈춤');await __expect('00:20');await __expect('다음 구간 · 쉬기');await __click('이어 하기');await __expect('회복 호흡')"
+  },
+  {
+   "name": "closed-home",
+   "path": "/breath/types",
+   "setup": "await __startTable('co2');__skip(65);await __wait(5600)",
+   "after": "await __expect('멈춘 숨참기가 있어요');await __click('끝내기');if(document.body.innerText.includes('멈춘 숨참기'))throw new Error('card stays');location.hash='#/records';await __wait(600);await __expect('CO');await __expect('CO');location.hash='#/';await __wait(600);await __expect('6일')",
+   "reopen": "/"
+  },
+  {
+   "name": "repeat-adds",
+   "path": "/repeat",
+   "setup": "await __click('10번');await __click('연습 시작');await __click('확인하고 시작');__skip(31);await __wait(900);await __expect('누적 130번');location.hash='#/';await __wait(600);await __expect('오늘 프렌젤 10번');await __expect('130번');await __expect('6일')"
+  },
+  {
+   "name": "reset",
+   "path": "/settings",
+   "setup": "await __click('기록 모두 지우기');await __click('지우기');await __wait(600);if(!location.hash.includes('onboarding'))throw new Error('not onboarding: '+location.hash)"
+  }
+ ]
+}

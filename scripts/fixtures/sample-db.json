@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "data": {
+    "onboarded": true,
+    "safetyAcceptedAt": "@-30",
+    "frenzel": {
+      "progress": { "level": "unsure", "unlocked": 3, "tongue": null, "tests": { "exhale": false, "belly": false, "head": false }, "passedAt": null },
+      "repeatLog": [
+        { "date": "@-13", "count": 10, "posture": "sit", "tempo": "slow", "mode": "auto" },
+        { "date": "@-12", "count": 10, "posture": "sit", "tempo": "slow", "mode": "auto" },
+        { "date": "@-10", "count": 20, "posture": "sit", "tempo": "normal", "mode": "auto" },
+        { "date": "@-7", "count": 10, "posture": "lie", "tempo": "normal", "mode": "tap" },
+        { "date": "@-4", "count": 20, "posture": "sit", "tempo": "normal", "mode": "auto" },
+        { "date": "@-3", "count": 20, "posture": "sit", "tempo": "normal", "mode": "auto" },
+        { "date": "@-2", "count": 10, "posture": "lie", "tempo": "normal", "mode": "auto" },
+        { "date": "@-1", "count": 20, "posture": "sit", "tempo": "normal", "mode": "auto" }
+      ]
+    },
+    "breath": {
+      "maxRecords": [
+        { "date": "@-25", "seconds": 105, "measured": false },
+        { "date": "@-18", "seconds": 112, "measured": true },
+        { "date": "@-11", "seconds": 120, "measured": true },
+        { "date": "@-5", "seconds": 126, "measured": true }
+      ],
+      "sessions": [
+        { "date": "@-9", "kind": "co2", "totalRounds": 8, "completedRounds": 8, "stoppedEarly": false, "holds": [], "contractions": [{ "round": 6, "elapsedSeconds": 48 }], "startedAt": 0, "endedAt": 0 },
+        { "date": "@-4", "kind": "o2", "totalRounds": 8, "completedRounds": 5, "stoppedEarly": true, "holds": [], "contractions": [{ "round": 4, "elapsedSeconds": 70 }, { "round": 5, "elapsedSeconds": 66 }], "startedAt": 0, "endedAt": 0 },
+        { "date": "@-2", "kind": "co2", "totalRounds": 8, "completedRounds": 8, "stoppedEarly": false, "holds": [], "contractions": [], "startedAt": 0, "endedAt": 0 }
+      ]
+    }
+  }
+}

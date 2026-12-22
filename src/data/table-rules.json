@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "about": "App-chosen practice values, not a prescription. Reasons are in docs/TABLE_RULES.md.",
+  "roundingStepSeconds": 5,
+  "limits": {
+    "holdMaxRatio": 0.8,
+    "minHoldSeconds": 15,
+    "minRestSeconds": 60,
+    "maxRestSeconds": 600,
+    "minMaxSecondsForTables": 30
+  },
+  "phases": {
+    "recoverySeconds": 20,
+    "prepSeconds": 30,
+    "firstPrepSeconds": 60,
+    "countdownSeconds": 3
+  },
+  "pace": {
+    "inhaleSeconds": 4,
+    "exhaleSeconds": 6
+  },
+  "alerts": {
+    "holdLeftSeconds": [60, 30, 10],
+    "beforeHoldSeconds": [10]
+  },
+  "co2": {
+    "title": "CO₂ 표",
+    "rounds": 8,
+    "holdRatio": 0.5,
+    "restStartSeconds": 120,
+    "restStepSeconds": 15,
+    "restFloorSeconds": 60
+  },
+  "o2": {
+    "title": "O₂ 표",
+    "rounds": 8,
+    "restSeconds": 120,
+    "holdStartRatio": 0.4,
+    "holdEndRatio": 0.8
+  },
+  "prep": {
+    "title": "준비 호흡만",
+    "seconds": 180
+  },
+  "max": {
+    "title": "최대 기록 재기",
+    "prepSeconds": 60,
+    "recoverySeconds": 20,
+    "minRecordSeconds": 10,
+    "maxRecordSeconds": 900
+  }
+}

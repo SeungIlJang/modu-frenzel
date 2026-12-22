@@ -1,0 +1,96 @@
+{
+ "init": "window.__off=+sessionStorage.getItem('__off')||0;{const r=Date.now.bind(Date);Date.now=()=>r()+window.__off}\nwindow.__skip=s=>{window.__off+=s*1000;sessionStorage.setItem('__off',window.__off)}\nwindow.__wait=ms=>new Promise(r=>setTimeout(r,ms))\nwindow.__click=async t=>{let b;for(let i=0;i<30&&!b;i++){b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t);if(!b)await window.__wait(100)}if(!b)throw new Error('no button \"'+t+'\" at '+location.hash+': '+document.body.innerText.slice(0,200));b.click();await window.__wait(600)}\nwindow.__tap=async()=>{const m=document.querySelector('main.session');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));await window.__wait(250)}\nwindow.__expect=async t=>{for(let i=0;i<20;i++){if(document.body.innerText.includes(t))return;await window.__wait(100)}throw new Error('missing \"'+t+'\" at '+location.hash+': '+document.body.innerText.replace(/\\s+/g,' ').slice(0,300))}\nwindow.__startTable=async k=>{location.hash='#/breath/table/'+k;await window.__wait(600);await window.__click(k==='prep'?'시작하기':'이 표로 시작');await window.__click('확인하고 시작');await window.__expect('준비 호흡')}\nwindow.__check=async i=>{const c=document.querySelectorAll('.check input[type=checkbox]')[i];c.click();await window.__wait(100)}\nwindow.__checkAll=async()=>{for(const c of document.querySelectorAll('.check input[type=checkbox]'))if(!c.checked){c.click();await window.__wait(60)}}\nwindow.__level=async l=>{location.hash='#/onboarding/level';await window.__click(l);await window.__click('연습 시작');if(location.hash==='#/frenzel/about'){await window.__expect('혀로 공기를 밀어');await window.__click('0단계 시작하기')}}",
+ "seed": "fixtures/sample-db.json",
+ "routes": [
+  {
+   "name": "step4-scrolled",
+   "path": "/frenzel/4",
+   "setup": "await __expect('혀 뒤쪽으로 밀기');window.scrollTo(0,700);await __wait(400);const t=document.querySelector('.picture').getBoundingClientRect();if(Math.abs(t.top)>1)throw new Error('picture left the top: '+t.top);if(t.height>innerHeight*.6)throw new Error('picture too tall: '+t.height)",
+   "full": false
+  },
+  {
+   "name": "about",
+   "path": "/frenzel/about",
+   "setup": "await __expect('프렌젤, 한마디로');await __expect('귀로 가요')",
+   "full": true
+  },
+  {
+   "name": "list",
+   "path": "/frenzel",
+   "setup": "await __expect('프렌젤 한눈에 보기');await __expect('이어 하기')",
+   "full": true
+  },
+  {
+   "name": "step1-full",
+   "path": "/frenzel/1",
+   "setup": "await __expect('목 잠그기');await __expect('이런 느낌이면 맞아요')",
+   "full": true
+  },
+  {
+   "name": "step0-full",
+   "path": "/frenzel/0",
+   "setup": "await __expect('내 방식 알기')",
+   "full": true
+  },
+  {
+   "name": "step0",
+   "path": "/onboarding/level",
+   "setup": "await __level('프렌젤을 처음 배워요');await __expect('지금 내 방식 알기');await __expect('쉽게 말하면');await __expect('한 손을 배에 가볍게');await __click('발살바');await __expect('가슴과 배의 힘으로 폐의 공기를');if(getComputedStyle(document.querySelector('.picture')).position!=='sticky')throw new Error('picture not pinned');await __expect('설명 1 / 3');if(!document.querySelector('.btn.primary[disabled]'))throw new Error('됐어요 should start disabled')",
+   "full": false
+  },
+  {
+   "name": "step0-notyet",
+   "path": "/onboarding/level",
+   "setup": "await __level('프렌젤을 처음 배워요');await __click('아직이에요');await __expect('설명 2 / 3');await __expect('손이 배와 함께');await __click('아직이에요');await __click('아직이에요');await __expect('설명 1 / 3');await __expect('설명을 모두 봤어요')",
+   "full": false
+  },
+  {
+   "name": "step0-done",
+   "path": "/onboarding/level",
+   "setup": "await __level('프렌젤을 처음 배워요');await __checkAll();await __click('됐어요');await __expect('성문 닫기');await __expect('숨길 문(성문)');location.hash='#/frenzel';await __expect('지금 단계');await __expect('마친 단계')",
+   "full": false
+  },
+  {
+   "name": "step-locked",
+   "path": "/onboarding/level",
+   "setup": "await __level('프렌젤을 처음 배워요');location.hash='#/frenzel/4';await __expect('앞 단계를 마치면 열려요');await __checkAll();if(!document.querySelector('.btn.primary[disabled]'))throw new Error('locked step finished')",
+   "full": false
+  },
+  {
+   "name": "step3-tongue",
+   "path": "/onboarding/level",
+   "setup": "await __level('되는지 잘 모르겠어요');location.hash='#/frenzel/3';await __expect('하나를 고르면');await __checkAll();if(!document.querySelector('.btn.primary[disabled]'))throw new Error('needs tongue');await __click('가운데(K)');await __expect('혀 가운데를 둥글게');await __click('됐어요');await __expect('혀뿌리 올리기')",
+   "full": false
+  },
+  {
+   "name": "step6-tests",
+   "path": "/onboarding/level",
+   "setup": "await __level('이미 할 수 있어요');await __expect('확인 시험');await __expect('숨을 다 내쉼');await __check(0);await __check(1);if(!document.querySelector('.btn.primary[disabled]'))throw new Error('two tests should not pass');await __check(2);await __click('됐어요');await __expect('확인 시험 통과');await __expect('스스로 확인했어요')",
+   "full": false
+  },
+  {
+   "name": "repeat-setup",
+   "path": "/repeat",
+   "setup": "await __expect('세는 방식');await __expect('한 번에 3초씩');await __click('빠르게');await __expect('한 번에 2초씩')",
+   "full": false
+  },
+  {
+   "name": "repeat-auto",
+   "path": "/repeat",
+   "setup": "await __click('10번');await __click('연습 시작');await __click('확인하고 시작');await __expect('목표 10번');__skip(7);await __wait(400);await __expect('3')",
+   "full": false
+  },
+  {
+   "name": "repeat-result",
+   "path": "/repeat",
+   "setup": "await __click('10번');await __click('연습 시작');await __click('확인하고 시작');__skip(31);await __wait(900);await __expect('오늘의 반복');await __expect('이번에 10번');await __expect('누적 130번');await __expect('앉아서 · 보통 · 10번')",
+   "full": false
+  },
+  {
+   "name": "repeat-tap",
+   "path": "/repeat",
+   "setup": "await __click('내가 눌러 세기');await __click('누워서');await __click('연습 시작');await __click('확인하고 시작');const m=document.querySelector('main.session');m.click();m.click();m.click();await __wait(300);await __expect('3');await __click('마치기');await __expect('누워서 · 보통 · 3번')",
+   "full": false
+  }
+ ]
+}

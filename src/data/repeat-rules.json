@@ -1,0 +1,8 @@
+{
+  "about": "Frenzel repetition practice. App-chosen values; see docs/TABLE_RULES.md (반복 연습).",
+  "tempos": { "slow": { "label": "느리게", "seconds": 4 }, "normal": { "label": "보통", "seconds": 3 }, "fast": { "label": "빠르게", "seconds": 2 } },
+  "goals": [10, 20, 30],
+  "postures": { "sit": "앉아서", "lie": "누워서" },
+  "dailyRestAt": 100,
+  "lifetimeGoal": 20000
+}

@@ -1,0 +1,12 @@
+{
+  "intro": "이 앱에 들어 있는 글꼴, 라이브러리, 소리의 출처와 라이선스예요. 그림, 설명 글, 효과음, 아이콘은 이 앱을 위해 새로 만들었어요.",
+  "items": [
+    { "name": "Noto Sans KR", "by": "Google", "license": "SIL Open Font License 1.1", "url": "https://openfontlicense.org" },
+    { "name": "Vue, Vue Router", "by": "Evan You와 기여자", "license": "MIT", "url": "https://github.com/vuejs/core/blob/main/LICENSE" },
+    { "name": "Capacitor와 공식 플러그인(App, Preferences, Share, Filesystem, Local Notifications)", "by": "Ionic", "license": "MIT", "url": "https://github.com/ionic-team/capacitor/blob/main/LICENSE" },
+    { "name": "Keep Awake", "by": "Capacitor Community", "license": "MIT", "url": "https://github.com/capacitor-community/keep-awake/blob/main/LICENSE" },
+    { "name": "Capacitor Updater", "by": "Capgo", "license": "MPL-2.0 (원본 코드는 링크에서 받을 수 있어요)", "url": "https://github.com/Cap-go/capacitor-updater" },
+    { "name": "안내 음성", "by": "MeloTTS(MyShell.ai)로 만든 음성 파일", "license": "MIT", "url": "https://github.com/myshell-ai/MeloTTS/blob/main/LICENSE" }
+  ],
+  "anatomy": "해부 그림은 공개 의학 자료(NCBI Bookshelf 등)로 위치 관계만 확인하고 새로 그렸어요. 그림과 문장은 가져오지 않았어요."
+}

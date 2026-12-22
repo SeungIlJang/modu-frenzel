@@ -1,0 +1,145 @@
+{
+ "seed": "fixtures/sample-db.json",
+ "routes": [
+  {
+   "name": "onboarding",
+   "path": "/onboarding"
+  },
+  {
+   "name": "onboarding-safety",
+   "path": "/onboarding/safety"
+  },
+  {
+   "name": "onboarding-level",
+   "path": "/onboarding/level"
+  },
+  {
+   "name": "home",
+   "path": "/"
+  },
+  {
+   "name": "frenzel",
+   "path": "/frenzel"
+  },
+  {
+   "name": "frenzel-0",
+   "path": "/frenzel/0"
+  },
+  {
+   "name": "frenzel-1",
+   "path": "/frenzel/1"
+  },
+  {
+   "name": "frenzel-2",
+   "path": "/frenzel/2"
+  },
+  {
+   "name": "frenzel-3",
+   "path": "/frenzel/3"
+  },
+  {
+   "name": "frenzel-4",
+   "path": "/frenzel/4"
+  },
+  {
+   "name": "frenzel-5",
+   "path": "/frenzel/5"
+  },
+  {
+   "name": "frenzel-6",
+   "path": "/frenzel/6"
+  },
+  {
+   "name": "frenzel-7",
+   "path": "/frenzel/7"
+  },
+  {
+   "name": "frenzel-congrats",
+   "path": "/frenzel/congrats"
+  },
+  {
+   "name": "mirror",
+   "path": "/mirror"
+  },
+  {
+   "name": "mirror-result",
+   "path": "/mirror/result"
+  },
+  {
+   "name": "repeat",
+   "path": "/repeat"
+  },
+  {
+   "name": "repeat-live",
+   "path": "/repeat/live"
+  },
+  {
+   "name": "repeat-result",
+   "path": "/repeat/result"
+  },
+  {
+   "name": "breath-types",
+   "path": "/breath/types"
+  },
+  {
+   "name": "breath-table-co2",
+   "path": "/breath/table/co2"
+  },
+  {
+   "name": "breath-table-o2",
+   "path": "/breath/table/o2"
+  },
+  {
+   "name": "breath-edit-co2",
+   "path": "/breath/edit/co2"
+  },
+  {
+   "name": "breath-max",
+   "path": "/breath/max"
+  },
+  {
+   "name": "breath-max-live",
+   "path": "/breath/max-live"
+  },
+  {
+   "name": "breath-max-result",
+   "path": "/breath/max-result"
+  },
+  {
+   "name": "breath-live",
+   "path": "/breath/live"
+  },
+  {
+   "name": "breath-result",
+   "path": "/breath/result"
+  },
+  {
+   "name": "records",
+   "path": "/records"
+  },
+  {
+   "name": "settings",
+   "path": "/settings"
+  },
+  {
+   "name": "safety-info",
+   "path": "/safety/info"
+  },
+  {
+   "name": "safety-start",
+   "path": "/safety/start"
+  },
+  {
+   "name": "anatomy-preview",
+   "path": "/anatomy-preview"
+  },
+  {
+   "name": "licenses",
+   "path": "/licenses"
+  },
+  {
+   "name": "not-found",
+   "path": "/nope"
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "nasal": {
+  "text": "코안(비강)",
+  "pin": [150, 158]
+ },
+ "hard-palate": {
+  "text": "단단한 입천장(경구개)",
+  "pin": [168, 192]
+ },
+ "soft-palate": {
+  "text": "말랑한 입천장(연구개)",
+  "pin": {
+   "by": "palate",
+   "neutral": [270, 208],
+   "up": [270, 204],
+   "down": [250, 226]
+  }
+ },
+ "mouth": {
+  "text": "입안",
+  "pin": [112, 222]
+ },
+ "tongue": {
+  "text": "혀",
+  "pin": [170, 266]
+ },
+ "tongue-root": {
+  "text": "혀뿌리",
+  "pin": {
+   "by": "root",
+   "rest": [234, 298],
+   "up": [240, 280]
+  }
+ },
+ "pharynx": {
+  "text": "목 안쪽 공간(인두)",
+  "pin": [296, 258]
+ },
+ "nasopharynx": {
+  "text": "코 뒤 공간(비인두)",
+  "pin": [332, 236],
+  "to": [302, 204]
+ },
+ "tube": {
+  "text": "귀로 가는 관 입구(이관)",
+  "pin": [330, 212],
+  "to": [298, 188]
+ },
+ "epiglottis": {
+  "text": "음식 길 덮개(후두개)",
+  "pin": {
+   "by": "larynx",
+   "rest": [236, 318],
+   "up": [236, 304]
+  },
+  "to": {
+   "by": "larynx",
+   "rest": [257, 310],
+   "up": [257, 296]
+  }
+ },
+ "glottis-open": {
+  "text": "열린 숨길 문(성문)",
+  "pin": {
+   "by": "larynx",
+   "rest": [242, 386],
+   "up": [242, 372]
+  },
+  "to": {
+   "by": "larynx",
+   "rest": [269, 374],
+   "up": [269, 360]
+  }
+ },
+ "glottis-closed": {
+  "text": "닫힌 숨길 문(성문)",
+  "pin": {
+   "by": "larynx",
+   "rest": [242, 386],
+   "up": [242, 372]
+  },
+  "to": {
+   "by": "larynx",
+   "rest": [270, 373],
+   "up": [270, 359]
+  }
+ },
+ "trachea": {
+  "text": "숨관(기관)",
+  "pin": [290, 470]
+ },
+ "esophagus": {
+  "text": "음식 길(식도)",
+  "pin": [328, 470]
+ },
+ "larynx": {
+  "text": "목울대(후두)",
+  "pin": [204, 348],
+  "to": [220, 366]
+ },
+ "larynx-up": {
+  "text": "올라간 목울대(후두)",
+  "pin": [204, 334],
+  "to": [220, 352]
+ },
+ "ear": {
+  "text": "가운데귀와 고막",
+  "pin": [366, 170],
+  "to": [362, 152]
+ },
+ "eardrum": {
+  "text": "바깥쪽으로 밀린 고막",
+  "pin": [404, 170],
+  "to": [377, 128]
+ },
+ "nose-plugged": {
+  "text": "손가락으로 막은 코",
+  "pin": [30, 124],
+  "to": [36, 152]
+ },
+ "lips": {
+  "text": "입술",
+  "pin": [30, 216],
+  "to": [56, 207]
+ },
+ "contact": {
+  "text": "혀가 막은 곳",
+  "pin": {
+   "by": "tongue",
+   "t": [117, 232],
+   "k": [182, 230],
+   "back": [212, 258]
+  },
+  "to": {
+   "by": "tongue",
+   "t": [117, 207],
+   "k": [182, 207],
+   "back": [243, 216]
+  }
+ },
+ "palate-contact": {
+  "text": "연구개와 혀가 닿은 곳",
+  "pin": [208, 272],
+  "to": [238, 259]
+ },
+ "cmp-v-title": {
+  "type": "tag",
+  "text": "발살바",
+  "pin": [100, 16]
+ },
+ "cmp-f-title": {
+  "type": "tag",
+  "text": "프렌젤",
+  "pin": [310, 16]
+ },
+ "cmp-v-push": {
+  "type": "tag",
+  "text": "배·가슴이 밂",
+  "pin": [104, 300]
+ },
+ "cmp-v-glottis": {
+  "type": "tag",
+  "text": "성문 열림",
+  "pin": [162, 180],
+  "to": [114, 167]
+ },
+ "cmp-v-belly": {
+  "type": "tag",
+  "text": "배가 들어감",
+  "pin": [86, 362]
+ },
+ "cmp-f-push": {
+  "type": "tag",
+  "text": "혀뿌리가 밂",
+  "pin": [354, 112],
+  "to": [318, 146]
+ },
+ "cmp-f-glottis": {
+  "type": "tag",
+  "text": "성문 닫힘",
+  "pin": [370, 180],
+  "to": [324, 166]
+ },
+ "cmp-f-belly": {
+  "type": "tag",
+  "text": "배는 그대로",
+  "pin": [296, 362]
+ },
+ "depth-surface": {
+  "type": "tag",
+  "text": "수면 가까이",
+  "pin": [70, 300]
+ },
+ "depth-mid": {
+  "type": "tag",
+  "text": "조금 깊이",
+  "pin": [210, 300]
+ },
+ "depth-deep": {
+  "type": "tag",
+  "text": "더 깊이",
+  "pin": [350, 300]
+ },
+ "pose-exhale": {
+  "type": "tag",
+  "text": "숨을 다 내쉼",
+  "pin": [140, 28]
+ },
+ "pose-belly": {
+  "type": "tag",
+  "text": "배를 당김",
+  "pin": [140, 28]
+ },
+ "pose-head": {
+  "type": "tag",
+  "text": "목은 편하게, 등과 한 줄로",
+  "pin": [200, 28]
+ },
+ "sig-nose": {
+  "type": "tag",
+  "text": "콧방울 · 살짝 부풀 수 있음",
+  "pin": [300, 120],
+  "to": [162, 120]
+ },
+ "sig-larynx": {
+  "type": "tag",
+  "text": "목울대 · 살짝 올라감",
+  "pin": [316, 180],
+  "to": [154, 180]
+ },
+ "sig-belly": {
+  "type": "tag",
+  "text": "배 · 움직이지 않음",
+  "pin": [318, 322],
+  "to": [194, 322]
+ }
+}

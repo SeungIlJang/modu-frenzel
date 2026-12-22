@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" role="img" aria-labelledby="sig-title sig-desc">
+<title id="sig-title">밖에서 보이는 신호</title><desc id="sig-desc">정면에서 본 얼굴, 목, 몸통. 콧방울, 목울대, 배에 점선 원을 그렸다. 콧방울은 옆으로 살짝 부풀 수 있고, 목울대는 위로 조금 올라가며, 배는 움직이지 않는다.</desc>
+<defs><style>
+.body{fill:var(--a-skin,#52777e);stroke:var(--a-skin-line,#a7c7bd);stroke-width:3;stroke-linejoin:round}.feature{fill:none;stroke:var(--a-skin-line,#a7c7bd);stroke-width:2.5;stroke-linecap:round}.spot{fill:none;stroke:var(--a-seal,#ffd28d);stroke-width:3;stroke-dasharray:6 5}.force{fill:none;stroke:var(--a-seal,#ffd28d);stroke-width:3.5;stroke-linecap:round}.still{fill:none;stroke:var(--a-ink,#edf6f4);stroke-width:3;stroke-linecap:round}
+</style>
+<marker id="sig-force" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="var(--a-seal,#ffd28d)"/></marker>
+</defs>
+<path class="body" d="M30 380 Q30 250 64 228 Q94 212 112 206 L112 186 H160 L160 206 Q178 212 208 228 Q242 250 242 380Z"/>
+<path class="body" d="M112 150 H160 V214 Q136 224 112 214Z"/>
+<ellipse class="body" cx="136" cy="96" rx="52" ry="66"/>
+<path class="feature" d="M108 82 Q118 76 128 82 M144 82 Q154 76 164 82 M120 132 Q136 140 152 132"/>
+<path class="feature" d="M136 88 V112 M126 116 Q122 122 128 124 Q136 126 144 124 Q150 122 146 116"/>
+<!-- Nostril wings, larynx and belly: the three places to watch. -->
+<ellipse class="spot" cx="136" cy="120" rx="24" ry="13"/>
+<path class="force" marker-end="url(#sig-force)" d="M118 120 H106"/><path class="force" marker-end="url(#sig-force)" d="M154 120 H166"/>
+<path class="feature" d="M130 178 Q136 172 142 178"/>
+<ellipse class="spot" cx="136" cy="180" rx="16" ry="18"/>
+<path class="force" marker-end="url(#sig-force)" d="M160 190 V168"/>
+<ellipse class="spot" cx="136" cy="322" rx="56" ry="36"/>
+<path class="still" d="M122 318 H150 M122 328 H150"/>
+</svg>
