@@ -3,6 +3,12 @@
  "seed": "fixtures/sample-db.json",
  "routes": [
   {
+   "name": "types",
+   "path": "/breath/types",
+   "setup": "await __expect('무엇부터 할까요?');const b=[...document.querySelectorAll('.head')];b[1].click();await __wait(200);await __expect('이산화탄소(CO₂)가 쌓여서');await __expect('8회 반복 · 참기는 최대 기록의 50%');b[2].click();await __wait(200);await __expect('최대 기록의 40%에서 80%까지');if(document.body.innerText.includes('{'))throw new Error('unfilled value');await __click('CO₂ 표 열기');await __expect('예상 소요')",
+   "full": true
+  },
+  {
    "name": "table-co2",
    "path": "/breath/table/co2",
    "setup": "await __expect('최대 기록 2:06 기준 · 자동 생성');await __expect('8회차');await __expect('참기 1:00')",

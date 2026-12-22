@@ -76,3 +76,12 @@ test('measuredOn only counts measured records on that local date', () => {
   assert.equal(measuredOn(holds, '2026-12-17'), true)
   assert.equal(measuredOn(holds, '2026-12-18'), false)
 })
+
+test('every breath practice is explained, and its numbers come from the rules', async () => {
+  const { readFileSync } = await import('node:fs')
+  const info = JSON.parse(readFileSync('src/data/breath-types.json', 'utf8'))
+  assert.deepEqual(info.types.map(t => t.id), ['max', 'co2', 'o2', 'prep'])
+  for (const t of info.types) for (const k of ['title', 'sub', 'what', 'why', 'flow', 'note']) assert.ok(t[k]?.length > 3, `${t.id} ${k}`)
+  assert.ok(!/\d+\s*(초|분|%|회)/.test(JSON.stringify(info.types)), 'numbers are placeholders filled from table-rules.json')
+  assert.ok(/한계까지 버티는 시험이 아니/.test(info.types[0].what))
+})
