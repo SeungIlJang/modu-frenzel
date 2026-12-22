@@ -1,6 +1,7 @@
 .shots/
 node_modules/
 dist/
+apk/
 .chrome-check/
 .edge-check/
 .tts/

@@ -9,7 +9,7 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 const siteUrl = (process.env.SITE_URL || pkg.homepage).replace(/\/?$/, '/')
 
 // Every production build carries ota-version.json: a hash of the bundle's content (same content → same version),
-// the native compatibility number, and the build time. The store app compares it with ota/latest.json.
+// the readable version from package.json (raise it with each release), the native compatibility number, and the build time. The store app compares it with ota/latest.json.
 // Pattern from ai-human-scanner (vite.config.js).
 function otaVersion() {
   let outDir
@@ -28,7 +28,7 @@ function otaVersion() {
         hash.update(rel).update(readFileSync(path))
       })
       walk(outDir)
-      writeFileSync(join(outDir, 'ota-version.json'), JSON.stringify({ version: hash.digest('hex').slice(0, 16), nativeApi: pkg.liveUpdate.nativeApi, built: new Date().toISOString() }) + '\n')
+      writeFileSync(join(outDir, 'ota-version.json'), JSON.stringify({ name: pkg.version, version: hash.digest('hex').slice(0, 16), nativeApi: pkg.liveUpdate.nativeApi, built: new Date().toISOString() }) + '\n')
     },
   }
 }

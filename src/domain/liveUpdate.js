@@ -19,9 +19,10 @@ export function updateDecision(own, latest) {
  */
 export const safeToApply = ({ path, activeSession }) => path === '/' && !activeSession
 
-export function versionLabel({ version, built, native }) {
+// `name` is the readable version (package.json); the short hash tells two builds of the same version apart.
+export function versionLabel({ name, version, built, native }) {
   if (!version) return ''
-  const parts = [`버전 ${version.slice(0, 8)}`]
+  const parts = [name ? `버전 ${name} (${version.slice(0, 8)})` : `버전 ${version.slice(0, 8)}`]
   const date = built ? new Date(built) : null
   if (date && !Number.isNaN(date.getTime())) {
     const two = n => String(n).padStart(2, '0')

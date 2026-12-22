@@ -56,6 +56,10 @@ GitHub Pages 하나로 합니다. `main`에 푸시하면 `.github/workflows/depl
 - 상태는 설정 맨 아래 버전 줄에 나옵니다("최신 버전이에요", "업데이트 실패: …").
 - 바꿀 수 있는 것은 화면 코드와 데이터뿐입니다. 권한, 플러그인, 아이콘, 앱 버전은 스토어 업데이트가 필요합니다. 웹 코드가 새 네이티브 플러그인을 쓰게 되면 `package.json`의 `liveUpdate.nativeApi`를 올리고 새 앱을 스토어에 올립니다. 그래야 예전 앱이 실행할 수 없는 번들을 받지 않습니다.
 
+### 버전
+
+`package.json`의 `version`이 앱에 보이는 버전입니다(홈 맨 아래, 설정 맨 아래). 내보낼 때마다 올리고, APK를 새로 만들 때는 `android/app/build.gradle`의 `versionName`(같은 값)과 `versionCode`도 함께 올립니다. 테스트가 두 값이 같은지 확인합니다.
+
 ### Android
 
 Android Studio(SDK 36)가 필요합니다. `android/local.properties`에 SDK 위치를 적고 `android` 폴더에서 `./gradlew assembleDebug`를 실행하면 `app/build/outputs/apk/debug/app-debug.apk`가 나옵니다. 2026-12-22에 테스트용 APK 빌드까지 확인했고, 실제 휴대폰 실행은 아직 확인하지 않았습니다.

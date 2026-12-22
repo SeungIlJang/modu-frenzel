@@ -31,6 +31,9 @@ test('every outcome has words', () => {
 
 test('version label', () => {
   assert.equal(versionLabel({}), '')
+  assert.match(versionLabel({ name: '0.2.0', version: '20f35b5ed4dec913' }), /^버전 0\.2\.0 \(20f35b5e\)$/)
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+  assert.match(readFileSync('android/app/build.gradle', 'utf8'), new RegExp(`versionName "${pkg.version.replaceAll('.', '\\.')}"`), 'the Android app version matches package.json')
   assert.match(versionLabel({ version: '20f35b5ed4dec913', built: '2026-12-18T08:25:07Z', native: '1.0' }), /^버전 20f35b5e · 12월 18일 \d\d:\d\d 빌드 · 앱 1\.0$/)
 })
 
