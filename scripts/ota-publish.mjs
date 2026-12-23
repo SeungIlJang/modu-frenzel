@@ -5,16 +5,18 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { join, resolve, sep } from 'node:path'
 
 const [appDir, siteDir = appDir] = process.argv.slice(2).map(d => resolve(d))
 const { homepage } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const siteUrl = (process.env.SITE_URL || homepage).replace(/\/?$/, '/')
 const { name: label, version, nativeApi } = JSON.parse(readFileSync(join(appDir, 'ota-version.json'), 'utf8'))
 
-// Zip a copy without the ota folder itself (the site may be the same folder).
+// Zip a copy without the ota folder itself (the site may be the same folder). Only that folder: ota-version.json
+// must stay in, or the updated app cannot tell which version it is and never updates again.
+const otaDir = join(appDir, 'ota')
 const staging = mkdtempSync(join(tmpdir(), 'frenzel-ota-'))
-cpSync(appDir, staging, { recursive: true, filter: src => !src.startsWith(join(appDir, 'ota')) })
+cpSync(appDir, staging, { recursive: true, filter: src => src !== otaDir && !src.startsWith(otaDir + sep) })
 mkdirSync(join(siteDir, 'ota'), { recursive: true })
 const name = `bundle-${version}.zip`
 const zipPath = join(siteDir, 'ota', name)

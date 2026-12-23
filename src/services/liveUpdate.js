@@ -73,7 +73,12 @@ export async function startLiveUpdate(ownVersion, isIdle) {
   idle = isIdle
   // Must come first on every launch, or the plugin rolls a new bundle back as broken.
   await updater.notifyAppReady().catch(e => { update.readyError = text(e) })
-  updater.current().then(info => { update.native = info?.native ?? null; update.bundle = info?.bundle?.version ?? null }).catch(() => {})
+  const info = await updater.current().catch(() => null)
+  update.native = info?.native ?? null
+  update.bundle = info?.bundle?.version ?? null
+  // A downloaded bundle that lost its version file is still known to the plugin by the version it was fetched as,
+  // so it can move on to the next one instead of staying stuck.
+  if (!own?.version && update.bundle && update.bundle !== 'builtin') own = { version: update.bundle, nativeApi: __NATIVE_API__ }
   await run()
 }
 

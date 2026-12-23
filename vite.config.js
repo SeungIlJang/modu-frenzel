@@ -34,4 +34,4 @@ function otaVersion() {
 }
 
 // base './': the same build runs at the site's sub-path and at the root of the app's web view (hash routing).
-export default defineConfig({ base: './', define: { __SITE_URL__: JSON.stringify(siteUrl) }, plugins: [vue(), otaVersion()] })
+export default defineConfig({ base: './', define: { __SITE_URL__: JSON.stringify(siteUrl), __NATIVE_API__: JSON.stringify(pkg.liveUpdate.nativeApi) }, plugins: [vue(), otaVersion()] })
