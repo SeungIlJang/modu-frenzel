@@ -39,11 +39,24 @@ const BLOCKED = {
   'native-mismatch': '새 버전은 스토어에서 앱을 업데이트해야 받을 수 있어요',
 }
 
+/**
+ * What the home screen shows about the update: null when there is nothing to say (website, or up to date).
+ * {tone:'busy'|'ready'|'problem', title, detail, action:'apply'|'retry'|null}
+ */
+export function updateBanner(u) {
+  const to = u.latest ? ` (버전 ${u.latest})` : ''
+  if (u.status === 'checking') return { tone: 'busy', title: '업데이트 확인 중입니다', detail: '', action: null }
+  if (u.status === 'downloading' || u.status === 'applying') return { tone: 'busy', title: '업데이트 중입니다', detail: `${updateNote(u)}${u.status === 'downloading' ? to : ''}`, action: null }
+  if (u.status === 'ready') return { tone: 'ready', title: `새 버전을 받았어요${to}`, detail: '지금 적용하면 앱이 한 번 새로 열려요. 그냥 두면 다음에 앱을 열 때 적용돼요.', action: 'apply' }
+  if (u.status === 'failed' || u.status === 'blocked') return { tone: 'problem', title: '업데이트하지 못했어요', detail: updateNote(u), action: u.error === 'native-mismatch' ? null : 'retry' }
+  return null
+}
+
 export function updateNote({ status, error, percent }) {
   if (status === 'checking') return '업데이트 확인 중…'
   if (status === 'current') return '최신 버전이에요'
   if (status === 'downloading') return Number.isFinite(percent) && percent >= 0 && percent <= 100 ? `새 버전 받는 중… ${Math.round(percent)}%` : '새 버전 받는 중…'
-  if (status === 'applying') return '새 버전을 적용하는 중이에요. 잠시만 기다려 주세요.'
+  if (status === 'applying') return '업데이트 중입니다. 잠시만 기다려 주세요.'
   if (status === 'ready') return '새 버전을 받았어요. 다음에 앱을 열 때 적용돼요.'
   if (status === 'blocked') return BLOCKED[error] ?? '업데이트를 확인할 수 없어요'
   if (status === 'failed') return error ? `업데이트 실패: ${error}` : '업데이트 실패'

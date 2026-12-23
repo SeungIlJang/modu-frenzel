@@ -2,7 +2,7 @@
 // status: 'idle' (website, or not started) | 'checking' | 'current' | 'downloading' | 'applying' | 'ready' | 'blocked' | 'failed'
 import { reactive } from 'vue'
 
-export const update = reactive({ status: 'idle', percent: null, name: null, version: null, built: null, native: null, error: '' })
+export const update = reactive({ status: 'idle', percent: null, name: null, version: null, built: null, native: null, bundle: null, latest: null, bundleId: null, step: '', readyError: '', error: '' })
 
 /** Reads the running bundle's own version file (written by vite.config.js into every production build). */
 export async function loadVersion() {

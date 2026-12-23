@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { safeToApply, updateDecision, updateNote, versionLabel } from '../src/domain/liveUpdate.js'
+import { safeToApply, updateBanner, updateDecision, updateNote, versionLabel } from '../src/domain/liveUpdate.js'
 
 const own = { version: 'aaaa1111bbbb2222', nativeApi: 1 }
 const latest = { version: 'cccc3333dddd4444', nativeApi: 1, url: 'https://example.test/ota/b.zip', checksum: 'ff' }
@@ -27,6 +27,19 @@ test('every outcome has words', () => {
   for (const error of ['no-own', 'no-latest', 'no-checksum', 'native-mismatch']) assert.ok(updateNote({ status: 'blocked', error }), error)
   assert.equal(updateNote({ status: 'downloading', percent: 41.6 }), '새 버전 받는 중… 42%')
   assert.equal(updateNote({ status: 'idle' }), '')
+})
+
+test('home banner: busy while working, a button when ready or failed, nothing when up to date', () => {
+  assert.equal(updateBanner({ status: 'idle' }), null)
+  assert.equal(updateBanner({ status: 'current' }), null)
+  assert.equal(updateBanner({ status: 'downloading', percent: 40, latest: '0.2.3' }).title, '업데이트 중입니다')
+  assert.match(updateBanner({ status: 'downloading', percent: 40, latest: '0.2.3' }).detail, /40%.*0\.2\.3/)
+  assert.equal(updateBanner({ status: 'applying' }).title, '업데이트 중입니다')
+  assert.equal(updateBanner({ status: 'ready', latest: '0.2.3' }).action, 'apply')
+  const failed = updateBanner({ status: 'failed', error: '받기: timeout' })
+  assert.equal(failed.action, 'retry')
+  assert.match(failed.detail, /받기: timeout/)
+  assert.equal(updateBanner({ status: 'blocked', error: 'native-mismatch' }).action, null)
 })
 
 test('version label', () => {

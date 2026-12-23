@@ -10,7 +10,7 @@ import { join, resolve } from 'node:path'
 const [appDir, siteDir = appDir] = process.argv.slice(2).map(d => resolve(d))
 const { homepage } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const siteUrl = (process.env.SITE_URL || homepage).replace(/\/?$/, '/')
-const { version, nativeApi } = JSON.parse(readFileSync(join(appDir, 'ota-version.json'), 'utf8'))
+const { name: label, version, nativeApi } = JSON.parse(readFileSync(join(appDir, 'ota-version.json'), 'utf8'))
 
 // Zip a copy without the ota folder itself (the site may be the same folder).
 const staging = mkdtempSync(join(tmpdir(), 'frenzel-ota-'))
@@ -26,6 +26,6 @@ rmSync(staging, { recursive: true, force: true })
 
 // The updater plugin refuses a bundle without a checksum: the SHA-256 of the zip, in hex.
 const checksum = createHash('sha256').update(readFileSync(zipPath)).digest('hex')
-const latest = { version, nativeApi, url: `${siteUrl}ota/${name}`, checksum, size: statSync(zipPath).size }
+const latest = { name: label, version, nativeApi, url: `${siteUrl}ota/${name}`, checksum, size: statSync(zipPath).size }
 writeFileSync(join(siteDir, 'ota', 'latest.json'), JSON.stringify(latest, null, 2) + '\n')
 console.log(latest)
