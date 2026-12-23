@@ -4,10 +4,16 @@ import assert from 'node:assert/strict'
 import rules from '../src/data/repeat-rules.json' with { type: 'json' }
 import { createRepeatCounter, countOn, totalCount, shouldRest, logEntry } from '../src/domain/repeat.js'
 
-test('tempos are slow 4 s, normal 3 s, fast 2 s; daily rest at 100; goal 20,000', () => {
-  assert.deepEqual(Object.values(rules.tempos).map(t => t.seconds), [4, 3, 2])
+test('tempos run from very slow 5 s to very fast 1.5 s; daily rest at 100; goal 20,000', () => {
+  assert.deepEqual(Object.values(rules.tempos).map(t => t.seconds), [5, 4, 3, 2, 1.5])
+  assert.deepEqual(Object.keys(rules.tempos), ['verySlow', 'slow', 'normal', 'fast', 'veryFast'])
   assert.equal(rules.dailyRestAt, 100)
   assert.equal(rules.lifetimeGoal, 20000)
+})
+
+test('goals run from 10 to 100 in tens and never pass the daily rest point', () => {
+  assert.deepEqual(rules.goals, [10, 20, 30, 40, 50, 60, 70, 80, 90, 100])
+  assert.ok(Math.max(...rules.goals) <= rules.dailyRestAt)
 })
 
 test('auto mode counts one per beat from timestamps, pauses, and stops at the goal', () => {

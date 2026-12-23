@@ -71,19 +71,19 @@
   {
    "name": "repeat-setup",
    "path": "/repeat",
-   "setup": "await __expect('세는 방식');await __expect('한 번에 3초씩');await __click('빠르게');await __expect('한 번에 2초씩')",
+   "setup": "await __expect('세는 방식');await __expect('한 번에 3초씩');await __click('빠르게');await __expect('한 번에 2초씩');await __click('아주 빠르게');await __expect('한 번에 1.5초씩');await __expect('작은 힘으로만');await __click('아주 느리게');await __expect('한 번에 5초씩')",
    "full": false
   },
   {
    "name": "repeat-auto",
    "path": "/repeat",
-   "setup": "await __click('10번');await __click('연습 시작');await __click('확인하고 시작');await __expect('목표 10번');__skip(7);await __wait(400);await __expect('3')",
+   "setup": "await __click('100');await __expect('100번 · 박자에 맞추면 약 5분');await __click('10');await __click('연습 시작');await __click('확인하고 시작');await __expect('목표 10번');__skip(7);await __wait(400);await __expect('3')",
    "full": false
   },
   {
    "name": "repeat-result",
    "path": "/repeat",
-   "setup": "await __click('10번');await __click('연습 시작');await __click('확인하고 시작');__skip(31);await __wait(900);await __expect('오늘의 반복');await __expect('이번에 10번');await __expect('누적 130번');await __expect('앉아서 · 보통 · 10번')",
+   "setup": "await __click('10');await __click('연습 시작');await __click('확인하고 시작');__skip(31);await __wait(900);await __expect('오늘의 반복');await __expect('이번에 10번');await __expect('누적 130번');await __expect('앉아서 · 보통 · 10번')",
    "full": false
   },
   {

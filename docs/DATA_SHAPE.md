@@ -8,7 +8,7 @@
 |---|---|---|
 | 프렌젤 단계 | `{levels:{id:{title,start,unlocked}},safety[],notice,locks:{t,k,back:{label,text}},intro:{lead,analogy,parts[4]:{label,text},whyTitle,why[],note},steps:[{number,title,nick,goal,easy,why,scenes[],how[3~5],feelTitle?,feel[],wrong,explanations[2~3],checks[],tests?:[{id,label,scene,text}]}]}` | `src/data/frenzel-steps.json` |
 | 프렌젤 진행 | `{level,unlocked,tongue('t'/'k'/'back'/null),tests:{exhale,belly,head},passedAt}` | `progress` (`src/stores/frenzel.js`). |
-| 반복 연습 규칙 | `{tempos:{slow,normal,fast:{label,seconds}},goals[],postures{},dailyRestAt,lifetimeGoal}` | `src/data/repeat-rules.json` |
+| 반복 연습 규칙 | `{tempos:{verySlow,slow,normal,fast,veryFast:{label,seconds}},goals[],postures{},dailyRestAt,lifetimeGoal}` | `src/data/repeat-rules.json` |
 | 저장 데이터 | `{onboarded,safetyAcceptedAt,settings,frenzel,breath}` | `emptyData()` (`src/domain/storage.js`) |
 | 저장 설정 | `{theme,reduceMotion,guide,reminder}` | `data.settings` |
 | 저장 숨참기 | `{maxRecords,edits,sessions,active}` | `data.breath` |
@@ -23,7 +23,7 @@
 | 엔진 현재 위치 | `{status(ready/running/paused/finished/stopped),kind,index,phase,round,totalRounds,elapsedMs,remainingMs(null=끝 열림),next:{phase,round,ms}?,activeMs,contractions[]}` | `engine.snapshot()` |
 | 안내 시각표 | `[{at(ms 시각),cue,round}]` | `engine.schedule()` |
 | 숨참기 표시 상태 | `{title?,phase,remainingSeconds,round,totalRounds,next,contractions[],paused,holding,pace({step:inhale/exhale,seconds}, 준비 호흡 중이 아니면 null),hint,dim}` | `displayState()` (`src/utils/breath.js`) |
-| 반복 연습 기록 | `{date(YYYY-MM-DD),count,posture('sit'/'lie'),tempo('slow'/'normal'/'fast'),mode('auto'/'tap')}` | `repeatLog` (`src/stores/frenzel.js`). |
+| 반복 연습 기록 | `{date(YYYY-MM-DD),count,posture('sit'/'lie'),tempo('verySlow'/'slow'/'normal'/'fast'/'veryFast'),mode('auto'/'tap')}` | `repeatLog` (`src/stores/frenzel.js`). |
 | 숨참기 결과 | `{kind,totalRounds,completedRounds,stoppedEarly,status,holds:[{round,plannedSeconds(null=최대 기록),heldSeconds,ended(planned/user/interrupted/stopped/null)}],contractions:[{round,elapsedSeconds}],interruptions:[{reason,phase,round,atMs}],startedAt,endedAt}` | `engine.result()`. |
 | 최대 기록 | `{seconds,date(YYYY-MM-DD),measured}` (`measured:false`는 직접 넣은 기록) | `maxRecord` (`src/stores/breath.js`). |
 

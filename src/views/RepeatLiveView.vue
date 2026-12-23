@@ -8,7 +8,7 @@ import {createRepeatCounter,countOn,logEntry} from '../domain/repeat.js'
 import {createGuide} from '../services/guide.js'
 import {localDate} from '../utils/date.js'
 const router=useRouter()
-const s=repeatSetup,tempoSeconds=repeatRules.tempos[s.tempo].seconds
+const s=repeatSetup,tempoSeconds=(repeatRules.tempos[s.tempo]||repeatRules.tempos.normal).seconds
 const before=countOn(repeatLog.value,localDate())
 // Stop at the daily rest point if this session would cross it (docs/TABLE_RULES.md, 반복 연습).
 const stopAt=before<repeatRules.dailyRestAt?Math.min(s.goal,repeatRules.dailyRestAt-before):s.goal
