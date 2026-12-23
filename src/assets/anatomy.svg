@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" aria-labelledby="anatomy-title anatomy-desc">
 <title id="anatomy-title">프렌젤 연습을 위한 머리와 목의 옆 단면도</title><desc id="anatomy-desc">얼굴은 왼쪽을 향한다. 코안, 입안, 목 안쪽 공간은 하나로 이어진 공기 공간이다. 단단한 입천장과 말랑한 입천장(연구개)이 코안과 입안을 앞쪽에서만 나눈다. 귀로 가는 관의 입구는 코 뒤 공간의 옆벽에 있어 점으로 표시하고, 귀는 단면 밖의 별도 도식으로 그린다.</desc>
 <defs><style>
-.skin{fill:var(--a-skin,#52777e);stroke:var(--a-skin-line,#a7c7bd);stroke-width:3}.bone{fill:var(--a-bone,#d3c8ad);stroke:var(--a-bone-line,#f0e5cb);stroke-width:2}.cavity{fill:var(--a-cavity,#163f4d);stroke:var(--a-cavity-line,#86d0c8);stroke-width:2}.turbinate{fill:none;stroke:var(--a-turbinate,#5a9d9d);stroke-width:4;stroke-linecap:round}.tongue{fill:var(--a-tongue,#bf7d7e);stroke:var(--a-tongue-line,#f1b2ac);stroke-width:3}.soft{fill:var(--a-soft,#dcae94);stroke:var(--a-soft-line,#f1c9b0);stroke-width:2}.organ{fill:var(--a-organ,#83a9a8);stroke:var(--a-organ-line,#d1e4d9);stroke-width:2}.airway{fill:var(--a-airway,#1a4a58);stroke:var(--a-airway-line,#8fd1ce);stroke-width:2}.foodway{fill:var(--a-food,#605460);stroke:var(--a-food-line,#c8aab2);stroke-width:2}.vestibule{fill:var(--a-cavity,#163f4d)}.fold{fill:none;stroke:var(--a-fold,#f2c6aa);stroke-width:7;stroke-linecap:round}.ear{fill:none;stroke:var(--a-ear,#f0cc9e);stroke-width:3;stroke-linecap:round}.tube{fill:none;stroke:var(--a-ear,#f0cc9e);stroke-width:3;stroke-dasharray:5 4}.tube-dot{fill:var(--a-ear,#f0cc9e);stroke:var(--a-bg,#0a2230);stroke-width:1.5}.ear-bg{fill:var(--a-ear-bg,#0e3040);stroke:var(--a-ear,#f0cc9e);stroke-width:2}.ghost{fill:none;stroke:var(--a-ink,#edf6f4);stroke-width:2;stroke-dasharray:5 5;opacity:.8}
+.skin{fill:var(--a-skin,#52777e);stroke:var(--a-skin-line,#a7c7bd);stroke-width:3}.bone{fill:var(--a-bone,#d3c8ad);stroke:var(--a-bone-line,#f0e5cb);stroke-width:2}.skull{fill:var(--a-skull,#5d8288);stroke:none}.feature{fill:none;stroke:var(--a-skin-line,#a7c7bd);stroke-width:2.5;stroke-linecap:round}.tooth{fill:var(--a-bone,#d3c8ad);stroke:var(--a-bone-line,#f0e5cb);stroke-width:1.5;stroke-linejoin:round}.ring{fill:none;stroke:var(--a-airway-line,#8fd1ce);stroke-width:2.5;stroke-linecap:round;opacity:.7}.cavity{fill:var(--a-cavity,#163f4d);stroke:var(--a-cavity-line,#86d0c8);stroke-width:2}.turbinate{fill:none;stroke:var(--a-turbinate,#5a9d9d);stroke-width:4;stroke-linecap:round}.tongue{fill:var(--a-tongue,#bf7d7e);stroke:var(--a-tongue-line,#f1b2ac);stroke-width:3}.soft{fill:var(--a-soft,#dcae94);stroke:var(--a-soft-line,#f1c9b0);stroke-width:2}.organ{fill:var(--a-organ,#83a9a8);stroke:var(--a-organ-line,#d1e4d9);stroke-width:2}.airway{fill:var(--a-airway,#1a4a58);stroke:var(--a-airway-line,#8fd1ce);stroke-width:2}.foodway{fill:var(--a-food,#605460);stroke:var(--a-food-line,#c8aab2);stroke-width:1.5;opacity:.75}.vestibule{fill:var(--a-cavity,#163f4d)}.fold{fill:none;stroke:var(--a-fold,#f2c6aa);stroke-width:7;stroke-linecap:round}.ear{fill:none;stroke:var(--a-ear,#f0cc9e);stroke-width:3;stroke-linecap:round}.tube{fill:none;stroke:var(--a-ear,#f0cc9e);stroke-width:3;stroke-dasharray:5 4}.tube-dot{fill:var(--a-ear,#f0cc9e);stroke:var(--a-bg,#0a2230);stroke-width:1.5}.ear-bg{fill:var(--a-ear-bg,#0e3040);stroke:var(--a-ear,#f0cc9e);stroke-width:2}.ghost{fill:none;stroke:var(--a-ink,#edf6f4);stroke-width:2;stroke-dasharray:5 5;opacity:.8}
 .seal{fill:none;stroke:var(--a-seal,#ffd28d);stroke-width:7;stroke-linecap:round}.seal-core{fill:none;stroke:var(--a-seal-core,#975126);stroke-width:2}.flow{fill:none;stroke:var(--a-air,#79ded0);stroke-width:5;stroke-dasharray:8 7;stroke-linecap:round}.trapped{fill:url(#hatch);stroke:var(--a-air,#79ded0);stroke-width:1.5}.force{fill:none;stroke:var(--a-seal,#ffd28d);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.plus circle{fill:var(--a-bg,#0a2230);stroke:var(--a-seal,#ffd28d);stroke-width:2.5}.plus path{stroke:var(--a-seal,#ffd28d);stroke-width:3;stroke-linecap:round}.finger-nail{fill:none;stroke:var(--a-skin-line,#a7c7bd);stroke-width:2;stroke-linecap:round}.finger{fill:var(--a-skin,#52777e);stroke:var(--a-skin-line,#a7c7bd);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.inset-box{fill:var(--a-inset,#12313e);stroke:var(--a-seal,#ffd28d);stroke-width:2}.inset-line{fill:none;stroke:var(--a-seal,#ffd28d);stroke-width:2.5}.inset-arrow{fill:none;stroke:var(--a-seal,#ffd28d);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 [data-show]{opacity:0;visibility:hidden}[data-show].on{opacity:1;visibility:visible}
 </style>
 <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="var(--a-pocket,#164453)"/><path d="M0 7L7 0M-1 1L1 -1M6 8L8 6" stroke="var(--a-air,#79ded0)" stroke-width="1.4" opacity=".7"/></pattern>
-<marker id="arr-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--a-air,#79ded0)"/></marker>
+<marker id="arr-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--a-air,#79ded0)"/></marker>
 <marker id="arr-force" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--a-seal,#ffd28d)"/></marker>
 <!-- Trapped air ends where the tongue seals: the mouth in front of the seal is not part of the pressurised space. -->
 <clipPath id="behind-t"><path d="M0 0H420V560H0V340H98V199H0Z"/></clipPath>
@@ -22,7 +22,9 @@
 <!-- Thyroid prominence on the front of the neck: moves with the larynx. -->
 <path class="skin" data-show="larynx=rest" id="adams-rest" d="M226 352 Q217 365 226 380" style="stroke-width:3"/>
 <path class="skin" data-show="larynx=up" id="adams-up" d="M226 338 Q217 351 226 366" style="stroke-width:3"/>
-<path class="bone" d="M104 100 Q169 63 246 96 Q274 110 280 147 L258 154 Q220 134 177 137 L109 138Z"/>
+<!-- Skull base: kept quiet so it only hints at the head. Eye, brow and nostril tell which way the face looks. -->
+<path class="skull" d="M126 96 Q178 66 246 96 Q274 110 280 147 L258 154 Q220 134 177 137 L128 137Z"/>
+<path class="feature" d="M82 123 Q92 131 104 124 M80 108 Q93 101 108 107 M59 173 Q64 168 69 173"/>
 <use href="#airspace" class="cavity"/>
 <path class="turbinate" d="M110 150 Q149 144 190 153 M115 166 Q164 161 215 172"/>
 <!-- Lips: open lets the mouth reach the outside; closed keeps the profile seam only. -->
@@ -47,6 +49,9 @@
 <path id="tongue-k-up" data-show="tongue=k&amp;root=up" class="tongue" d="M85 261 Q98 244 116 237 Q132 230 141 218 Q149 205 167 205 L197 205 Q214 206 222 216 Q232 230 245 238 Q262 248 269 269 Q285 287 291 306 Q268 316 247 299 Q229 286 199 289 Q129 304 87 284Z"/>
 <path id="tongue-back" data-show="tongue=back&amp;root=rest" class="tongue" d="M85 261 Q112 233 156 232 Q190 230 212 220 Q228 210 240 213 Q254 218 259 232 Q259 258 246 286 Q249 306 264 327 Q238 327 224 314 Q199 298 170 302 Q119 305 87 284Z"/>
 <path id="tongue-back-up" data-show="tongue=back&amp;root=up" class="tongue" d="M85 261 Q112 233 156 232 Q190 230 212 220 Q228 210 240 213 Q254 218 261 233 Q267 251 272 268 Q285 287 291 306 Q268 316 247 299 Q229 286 199 289 Q129 304 87 284Z"/>
+<!-- Front teeth: the tongue tip rests just behind them. -->
+<path class="tooth" d="M77 198 L84 199 Q85 204 80 209 Q77 205 77 198Z"/>
+<path class="tooth" d="M77 240 L77 227 Q79 220 83 227 L84 240Z"/>
 <path id="root-ghost" data-show="root=up" class="ghost" d="M229 249 Q242 263 246 286 Q249 306 264 327"/>
 
 <!-- Soft palate: raised (closes the nose side), neutral (hangs, both ways open), lowered (rests on the tongue). -->
@@ -56,19 +61,20 @@
 
 <!-- Pharynx, epiglottis and larynx. The larynx group moves as one when it rises. -->
 <path class="airway" d="M272 372 L298 372 L307 540 L277 540Z"/>
+<path class="ring" d="M275 432 h8 M275 448 h8 M277 500 h8 M277 516 h8 M278 532 h8"/>
 <path class="foodway" d="M319 365 Q334 356 344 373 L341 540 L313 540 L315 417Z"/>
 <g id="larynx-rest" data-show="larynx=rest">
- <path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
- <path class="organ" d="M265 345 Q277 332 294 341 L313 366 L310 420 L274 420 L258 382Z"/>
- <path class="vestibule" d="M273 355 Q287 351 303 355 L298 389 H272Z"/>
+ <path class="organ" d="M270 338 Q252 322 250 302 Q251 291 259 294 Q269 302 277 322 Q281 332 279 338Z"/>
+ <path class="organ" d="M262 350 Q268 337 284 336 Q299 337 308 352 Q316 366 314 392 Q313 412 306 422 L276 422 Q262 404 258 384 Q256 364 262 350Z"/>
+ <path class="vestibule" d="M271 353 Q287 345 304 353 L300 372 L299 392 H273 L272 372Z"/>
  <use href="#vestibule-trapped" data-show="trapped=rest|t|k|back"/>
  <g data-show="glottis=open"><path class="fold" d="M268 370 L279 374 M297 374 L306 370"/></g>
  <g data-show="glottis=closed"><path class="seal" d="M270 373 H304"/><path class="seal-core" d="M287 369 V377"/></g>
 </g>
 <g id="larynx-up" data-show="larynx=up" transform="translate(0 -14)">
- <path class="organ" d="M267 333 Q250 317 251 299 Q257 289 265 296 Q274 312 280 336Z"/>
- <path class="organ" d="M265 345 Q277 332 294 341 L313 366 L310 420 L274 420 L258 382Z"/>
- <path class="vestibule" d="M273 355 Q287 351 303 355 L298 389 H272Z"/>
+ <path class="organ" d="M270 338 Q252 322 250 302 Q251 291 259 294 Q269 302 277 322 Q281 332 279 338Z"/>
+ <path class="organ" d="M262 350 Q268 337 284 336 Q299 337 308 352 Q316 366 314 392 Q313 412 306 422 L276 422 Q262 404 258 384 Q256 364 262 350Z"/>
+ <path class="vestibule" d="M271 353 Q287 345 304 353 L300 372 L299 392 H273 L272 372Z"/>
  <use href="#vestibule-trapped" data-show="trapped=rest|t|k|back"/>
  <g data-show="glottis=open"><path class="fold" d="M268 370 L279 374 M297 374 L306 370"/></g>
  <g data-show="glottis=closed"><path class="seal" d="M270 373 H304"/><path class="seal-core" d="M287 369 V377"/></g>
@@ -97,15 +103,17 @@
  <circle class="ear-bg" r="35"/>
  <rect class="cavity" x="-24" y="-15" width="32" height="30" rx="9" style="stroke:var(--a-ear,#f0cc9e)"/>
  <rect id="middle-ear-pressure" data-show="ear=pushed" class="trapped" x="-24" y="-15" width="32" height="30" rx="9"/>
- <path class="ear" d="M10 -9 H31 M10 9 H31" style="stroke-width:2"/>
+ <path class="ear" d="M10 -8 H21 M10 8 H21" style="stroke-width:2"/>
+ <path class="ear" d="M21 -8 Q19 -20 25 -20 Q31 -18 30 -2 Q30 10 26 16 Q21 19 21 8" style="stroke-width:2.5"/>
  <path id="eardrum-rest" data-show="ear=rest" class="ear" d="M8 -19 V19"/>
  <path id="eardrum-pushed" data-show="ear=pushed" class="ear" d="M8 -19 Q22 0 8 19"/>
- <path data-show="ear=pushed" class="force" d="M19 0 H28" marker-end="url(#arr-force)" style="stroke-width:3"/>
+ <path data-show="ear=pushed" class="force" d="M12 0 H19" marker-end="url(#arr-force)" style="stroke-width:3"/>
 </g>
 
 <!-- Air markers: flow (dashed arrow), trapped air (hatched, above), pressure (+ badges and the push arrow). -->
-<path id="flow-nose" data-show="flow=nose" class="flow" marker-end="url(#arr-air)" d="M80 170 Q170 154 252 162 Q292 170 296 208 Q300 262 288 330"/>
-<path id="flow-mouth" data-show="flow=mouth" class="flow" marker-end="url(#arr-air)" d="M62 207 Q150 214 232 222 Q262 232 278 262 Q290 292 288 330"/>
+<!-- Breathing paths run through the open glottis into the windpipe, both ways. -->
+<path id="flow-nose" data-show="flow=nose" class="flow" marker-start="url(#arr-air)" marker-end="url(#arr-air)" d="M74 172 Q170 154 252 162 Q292 170 296 208 Q300 262 290 330 L288 428"/>
+<path id="flow-mouth" data-show="flow=mouth" class="flow" marker-start="url(#arr-air)" marker-end="url(#arr-air)" d="M62 211 Q150 216 232 224 Q262 234 278 262 Q290 292 288 330 L288 428"/>
 <path id="flow-ear" data-show="flow=ear" class="flow" marker-end="url(#arr-air)" d="M287 262 Q296 232 296 204 Q308 176 337 146"/>
 <path id="flow-lungs" data-show="flow=lungs" class="flow" marker-end="url(#arr-air)" d="M290 528 L288 392 Q291 300 296 226 Q302 186 337 146"/>
 <g id="pressure" data-show="pressure=on">
@@ -124,6 +132,16 @@
   <path d="M0 -40 C-35 -20 -34 30 0 38 C34 30 35 -20 0 -40Z" fill="var(--a-seal,#ffd28d)"/>
   <path d="M0 -37 V36" stroke="var(--a-seal-core,#975126)" stroke-width="2"/>
   <path class="inset-arrow" d="M-72 0 H-39 L-49 -10 M-39 0 L-49 10 M72 0 H39 L49 -10 M39 0 L49 10"/>
+ </g>
+</g>
+<g id="inset-glottis-open" data-show="inset=glottis-open">
+ <path class="inset-line" d="M198 422 L234 422 L272 380"/>
+ <rect class="inset-box" x="20" y="347" width="180" height="174" rx="26"/>
+ <g transform="translate(110 412)">
+  <ellipse rx="34" ry="47" fill="var(--a-bg,#082430)" stroke="var(--a-line,#64838a)" stroke-width="2"/>
+  <path d="M0 -40 C-35 -20 -34 30 -13 37 Q-15 0 0 -40Z M0 -40 C35 -20 34 30 13 37 Q15 0 0 -40Z" fill="var(--a-fold,#f2c6aa)"/>
+  <path class="flow" d="M0 -8 V24" style="stroke-width:4;stroke-dasharray:5 5" marker-start="url(#arr-air)" marker-end="url(#arr-air)"/>
+  <path class="inset-arrow" d="M-41 0 H-72 L-62 -10 M-72 0 L-62 10 M41 0 H72 L62 -10 M72 0 L62 10"/>
  </g>
 </g>
 <g id="inset-root" data-show="inset=root">

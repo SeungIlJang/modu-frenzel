@@ -10,7 +10,7 @@ export const DEFAULT_STATE = Object.freeze({
 export const STATE_VALUES = {
   glottis: ['open', 'closed'], palate: ['up', 'neutral', 'down'], tongue: ['rest', 't', 'k', 'back'], root: ['rest', 'up'],
   nose: ['open', 'plugged'], lips: ['open', 'closed'], larynx: ['rest', 'up'], flow: ['none', 'nose', 'mouth', 'ear', 'lungs'],
-  trapped: ['none', 'rest', 't', 'k', 'back'], pressure: ['off', 'on'], ear: ['rest', 'pushed'], inset: ['none', 'glottis', 'root', 'palate'],
+  trapped: ['none', 'rest', 't', 'k', 'back'], pressure: ['off', 'on'], ear: ['rest', 'pushed'], inset: ['none', 'glottis', 'glottis-open', 'root', 'palate'],
 }
 
 export const TONGUE_LOCKS = ['t', 'k', 'back']

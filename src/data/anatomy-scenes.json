@@ -91,7 +91,7 @@
   "title": "성문 열림",
   "caption": "숨길 문(성문)이 열려 있으면 폐와 목 안쪽의 공기가 오가요.",
   "glottis": "open",
-  "flow": "nose",
+  "flow": "nose", "inset": "glottis-open",
   "labels": [
    "epiglottis",
    "glottis-open",
