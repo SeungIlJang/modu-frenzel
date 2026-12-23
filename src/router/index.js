@@ -1,7 +1,7 @@
 import {createRouter,createWebHashHistory} from 'vue-router'
 import {db} from '../stores/db.js'
 // [path, view, meta]. session: full-screen training without header and tabs.
-const titles={home:'오늘의 고요한 연습',start:'시작하기',frenzel:'프렌젤 익히기',repeat:'반복 연습',breath:'숨참기',records:'기록',settings:'설정',safety:'안전 안내',mirror:'거울로 확인',licenses:'출처·라이선스',anatomy:'해부 그림 미리보기',missing:'길을 잃었어요'}
+const titles={home:'오늘의 고요한 연습',start:'시작하기',frenzel:'프렌젤 익히기',repeat:'반복 연습',breath:'숨참기',records:'기록',settings:'설정',safety:'안전 안내',mirror:'거울로 확인',licenses:'출처·라이선스',guide:'사용법',anatomy:'해부 그림 미리보기',missing:'길을 잃었어요'}
 const table=[
  ['/onboarding','OnboardingIntroView',{title:titles.start,tabs:false}],
  ['/onboarding/intro','OnboardingIntroView',{title:titles.start,tabs:false}],
@@ -30,6 +30,7 @@ const table=[
  ['/safety/info','SafetyInfoView',{title:titles.safety,tabs:false}],
  ['/safety/start','SafetyStartView',{title:titles.safety,tabs:false}],
  ['/licenses','LicensesView',{title:titles.licenses}],
+ ['/guide','GuideView',{title:titles.guide}],
  ['/:pathMatch(.*)*','NotFoundView',{title:titles.missing}],
 ]
 

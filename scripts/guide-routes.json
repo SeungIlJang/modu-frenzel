@@ -1,0 +1,31 @@
+{
+ "init": "window.__off=+sessionStorage.getItem('__off')||0;{const r=Date.now.bind(Date);Date.now=()=>r()+window.__off}\nwindow.__skip=s=>{window.__off+=s*1000;sessionStorage.setItem('__off',window.__off)}\nwindow.__wait=ms=>new Promise(r=>setTimeout(r,ms))\nwindow.__click=async t=>{let b;for(let i=0;i<30&&!b;i++){b=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===t);if(!b)await window.__wait(100)}if(!b)throw new Error('no button \"'+t+'\" at '+location.hash+': '+document.body.innerText.slice(0,200));b.click();await window.__wait(600)}\nwindow.__tap=async()=>{const m=document.querySelector('main.session');m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));m.dispatchEvent(new PointerEvent('pointerup',{bubbles:true}));await window.__wait(250)}\nwindow.__expect=async t=>{for(let i=0;i<20;i++){if(document.body.innerText.includes(t))return;await window.__wait(100)}throw new Error('missing \"'+t+'\" at '+location.hash+': '+document.body.innerText.replace(/\\s+/g,' ').slice(0,300))}\nwindow.__startTable=async k=>{location.hash='#/breath/table/'+k;await window.__wait(600);await window.__click(k==='prep'?'시작하기':'이 표로 시작');await window.__click('확인하고 시작');await window.__expect('준비 호흡')}",
+ "seed": "fixtures/sample-db.json",
+ "routes": [
+  {
+   "name": "guide-top",
+   "path": "/guide",
+   "setup": "await __expect('이 순서로 해 보세요');await __expect('화면 둘러보기');await __expect('자주 막히는 곳')"
+  },
+  {
+   "name": "guide-breath",
+   "path": "/guide",
+   "setup": "await __expect('자주 막히는 곳');document.querySelectorAll('details').forEach(d=>d.open=false);const d=document.querySelector('[data-section=breath]');d.open=true;await __wait(200);d.scrollIntoView();if(/\\{\\w+\\}/.test(document.body.innerText))throw new Error('unfilled placeholder');await __expect('준비 호흡 1:00 뒤에')"
+  },
+  {
+   "name": "guide-open-repeat",
+   "path": "/guide",
+   "setup": "await __expect('자주 막히는 곳');document.querySelector('[data-section=repeat]').open=true;await __wait(200);await __click('반복 연습 열기');await __expect('오늘 목표 횟수')"
+  },
+  {
+   "name": "guide-from-home",
+   "path": "/",
+   "setup": "await __click('사용법 보기');await __expect('이 순서로 해 보세요')"
+  },
+  {
+   "name": "guide-from-settings",
+   "path": "/settings",
+   "setup": "await __click('사용법 보기');await __expect('이 순서로 해 보세요')"
+  }
+ ]
+}
