@@ -28,7 +28,7 @@
   {
    "name": "repeat-adds",
    "path": "/repeat",
-   "setup": "await __click('10번');await __click('연습 시작');await __click('확인하고 시작');__skip(31);await __wait(900);await __expect('누적 130번');location.hash='#/';await __wait(600);await __expect('오늘 프렌젤 10번');await __expect('130번');await __expect('6일')"
+   "setup": "await __click('10');await __click('연습 시작');await __click('확인하고 시작');__skip(31);await __wait(900);await __expect('누적 130번');location.hash='#/';await __wait(600);await __expect('오늘 프렌젤 10번');await __expect('130번');await __expect('6일')"
   },
   {
    "name": "reset",
