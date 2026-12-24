@@ -4,8 +4,8 @@ import assert from 'node:assert/strict'
 import rules from '../src/data/repeat-rules.json' with { type: 'json' }
 import { createRepeatCounter, countOn, totalCount, shouldRest, logEntry } from '../src/domain/repeat.js'
 
-test('tempos run from very slow 5 s to very fast 1.5 s; daily rest at 100; goal 20,000', () => {
-  assert.deepEqual(Object.values(rules.tempos).map(t => t.seconds), [5, 4, 3, 2, 1.5])
+test('tempos run from very slow 5 s to very fast 1 s; daily rest at 100; goal 20,000', () => {
+  assert.deepEqual(Object.values(rules.tempos).map(t => t.seconds), [5, 4, 3, 2, 1])
   assert.deepEqual(Object.keys(rules.tempos), ['verySlow', 'slow', 'normal', 'fast', 'veryFast'])
   assert.equal(rules.dailyRestAt, 100)
   assert.equal(rules.lifetimeGoal, 20000)

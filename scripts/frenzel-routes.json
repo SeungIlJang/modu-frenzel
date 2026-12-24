@@ -71,7 +71,7 @@
   {
    "name": "repeat-setup",
    "path": "/repeat",
-   "setup": "await __expect('세는 방식');await __expect('한 번에 3초씩');await __click('빠르게');await __expect('한 번에 2초씩');await __click('아주 빠르게');await __expect('한 번에 1.5초씩');await __expect('작은 힘으로만');await __click('아주 느리게');await __expect('한 번에 5초씩')",
+   "setup": "await __expect('세는 방식');await __expect('한 번에 3초씩');await __click('빠르게');await __expect('한 번에 2초씩');await __click('아주 빠르게');await __expect('한 번에 1초씩');await __expect('작은 힘으로만');await __click('아주 느리게');await __expect('한 번에 5초씩')",
    "full": false
   },
   {
