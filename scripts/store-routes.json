@@ -1,0 +1,45 @@
+{
+ "seed": "fixtures/sample-db.json",
+ "routes": [
+  {
+   "name": "01-home",
+   "path": "/",
+   "full": false
+  },
+  {
+   "name": "02-frenzel",
+   "path": "/frenzel",
+   "full": false
+  },
+  {
+   "name": "03-frenzel-3",
+   "path": "/frenzel/3",
+   "full": false
+  },
+  {
+   "name": "04-repeat-live",
+   "path": "/repeat/live",
+   "full": false
+  },
+  {
+   "name": "05-breath-types",
+   "path": "/breath/types",
+   "full": false
+  },
+  {
+   "name": "06-breath-live",
+   "path": "/breath/live",
+   "full": false
+  },
+  {
+   "name": "07-records",
+   "path": "/records",
+   "full": false
+  },
+  {
+   "name": "08-mirror",
+   "path": "/mirror",
+   "full": false
+  }
+ ]
+}

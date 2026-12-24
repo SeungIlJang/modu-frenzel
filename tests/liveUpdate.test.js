@@ -54,7 +54,7 @@ test('native compatibility number and site address are set; updater never update
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
   assert.ok(Number.isInteger(pkg.liveUpdate.nativeApi))
   assert.match(pkg.homepage, /^https:\/\/.+\/$/)
-  assert.match(readFileSync('capacitor.config.ts', 'utf8'), /CapacitorUpdater: \{ autoUpdate: false \}/)
+  assert.match(readFileSync('capacitor.config.ts', 'utf8'), /CapacitorUpdater: \{ autoUpdate: false, statsUrl: '', channelUrl: '' \}/, 'no automatic updates, and nothing reported to the plugin maker')
 })
 
 test('development previews are registered only in development builds', () => {
