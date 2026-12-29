@@ -17,7 +17,7 @@ export function emptyData() {
     frenzel: {
       progress: { level: 'first', unlocked: 0, tongue: null, tests: { exhale: false, belly: false, head: false }, passedAt: null },
       repeatLog: [], // [{date, count, posture, tempo, mode}]
-      repeatSetup: { goal: 20, tempo: 'normal', posture: 'sit', mode: 'auto' },
+      repeatSetup: { goal: 20, tempo: 'normal', posture: 'sit', mode: 'auto', mix: false, parts: [{ tempo: 'fast', count: 10 }, { tempo: 'slow', count: 10 }] }, // parts: tempo per stretch, used when mix is on
     },
     breath: {
       maxRecords: [], // [{date, seconds, measured}] newest last; the current max is the last one

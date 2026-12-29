@@ -77,7 +77,7 @@
   {
    "name": "prep-table",
    "path": "/breath/table/prep",
-   "setup": "await __expect('준비 호흡만');await __expect('예상 소요 3:00')",
+   "setup": "await __expect('준비 호흡만');await __expect('예상 소요 3:00');await __expect('이완 호흡');await __expect('4초 들이쉬고 6초 내쉬기')",
    "full": false
   },
   {

@@ -71,7 +71,19 @@
   {
    "name": "repeat-setup",
    "path": "/repeat",
-   "setup": "await __expect('세는 방식');await __expect('한 번에 3초씩');await __click('빠르게');await __expect('한 번에 2초씩');await __click('아주 빠르게');await __expect('한 번에 1초씩');await __expect('작은 힘으로만');await __click('아주 느리게');await __expect('한 번에 5초씩')",
+   "setup": "await __expect('세는 방식');await __expect('한 번에 3초씩');await __click('빠르게');await __expect('한 번에 2초씩');await __click('아주 빠르게');await __expect('한 번에 1초씩');await __expect('작은 힘으로만');await __click('가장 빠르게');await __expect('한 번에 0.5초씩');await __click('아주 느리게');await __expect('한 번에 5초씩')",
+   "full": false
+  },
+  {
+   "name": "repeat-mix-setup",
+   "path": "/repeat",
+   "setup": "await __click('박자 섞기');await __expect('구간별 박자');const q=(n,v)=>{const e=document.querySelector(`select[aria-label=\"${n}\"]`);e.value=v;e.dispatchEvent(new Event('change'))};q('1구간 박자','fast');q('1구간 횟수','50');q('2구간 박자','slow');q('2구간 횟수','50');await __wait(200);await __expect('모두 100번 · 약 5분');await __click('구간 추가');await __expect('모두 110번');document.querySelector('button[aria-label=\"3구간 빼기\"]').click();await __wait(200);await __expect('모두 100번')",
+   "full": false
+  },
+  {
+   "name": "repeat-mix-live",
+   "path": "/repeat",
+   "setup": "await __click('박자 섞기');await __expect('구간별 박자');const q=(n,v)=>{const e=document.querySelector(`select[aria-label=\"${n}\"]`);e.value=v;e.dispatchEvent(new Event('change'))};q('1구간 박자','fast');q('1구간 횟수','10');q('2구간 박자','slow');q('2구간 횟수','10');await __wait(200);await __expect('모두 20번');await __click('연습 시작');await __click('확인하고 시작');await __expect('1 / 2구간 · 빠르게');await __expect('다음 구간 · 느리게 10번');__skip(21);await __wait(500);await __expect('2 / 2구간 · 느리게');await __expect('마지막 구간이에요');__skip(41);await __wait(900);await __expect('이번에 20번');await __expect('앉아서 · 빠르게 · 10번');await __expect('앉아서 · 느리게 · 10번')",
    "full": false
   },
   {

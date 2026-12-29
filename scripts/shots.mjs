@@ -90,6 +90,8 @@ try {
   if (!Array.isArray(routesJson) && routesJson.grant) await send('Browser.grantPermissions', { permissions: routesJson.grant, origin: new URL(site).origin })
   await send('Page.navigate', { url: site })
   await sleep(1500)
+  // A cold first load can take longer; a route started before the app is up lands on the wrong screen.
+  for (let i = 0; i < 40 && !(await run("return !!document.querySelector('#app')?.children.length").catch(() => false)); i++) await sleep(250)
   for (const theme of themes) {
     for (const route of routes) {
       const url = `${site.replace(/[#/]+$/, '')}/#${route.path}`
