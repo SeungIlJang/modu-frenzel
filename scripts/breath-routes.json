@@ -11,8 +11,8 @@
   {
    "name": "table-co2",
    "path": "/breath/table/co2",
-   "setup": "await __expect('최대 기록 2:06 기준 · 자동 생성');await __expect('8회차');await __expect('참기 1:00')",
-   "full": false
+   "setup": "await __expect('최대 기록 2:06 기준 · 자동 생성');await __expect('8회차');await __expect('참기 1:00');await __expect('수축이 뭐예요?');await __expect('저절로 움찔');await __expect('짧게 톡 눌러요')",
+   "full": true
   },
   {
    "name": "table-o2",
@@ -35,7 +35,7 @@
   {
    "name": "live-prep",
    "path": "/breath/types",
-   "setup": "await __startTable('co2');await __expect('이완 호흡');await __expect('다음 구간 · 최종 호흡 · 0:30');await __expect('1 / 8회차');await __expect('충분하면 이완완료를 눌러요')",
+   "setup": "await __startTable('co2');await __expect('이완 호흡');await __expect('다음 구간 · 최종 호흡 · 0:30');await __expect('1 / 8회차');await __expect('충분하면 이완완료를 눌러요');if(document.body.innerText.includes('수축'))throw new Error('contraction text outside a hold')",
    "full": false
   },
   {
@@ -47,7 +47,7 @@
   {
    "name": "live-hold",
    "path": "/breath/types",
-   "setup": "await __startTable('co2');__skip(120);await __wait(400);await __expect('눌러서 밝게');await __tap();if(document.querySelector('.dim-overlay'))throw new Error('tap did not wake');await __tap();await __tap();await __expect('참는 중');await __expect('수축 2번')",
+   "setup": "await __startTable('co2');__skip(120);await __wait(400);await __expect('눌러서 밝게');await __tap();if(document.querySelector('.dim-overlay'))throw new Error('tap did not wake');await __tap();await __tap();await __expect('참는 중');await __expect('수축 2번');await __expect('배가 움찔하면 화면을 톡 눌러요')",
    "full": false
   },
   {
@@ -83,13 +83,13 @@
   {
    "name": "prep-table",
    "path": "/breath/table/prep",
-   "setup": "await __expect('준비 호흡만');await __expect('예상 소요 3:00');await __expect('이완 호흡');await __expect('4초 들이쉬고 6초 내쉬기')",
+   "setup": "await __expect('준비 호흡만');await __expect('예상 소요 3:00');await __expect('이완 호흡');await __expect('4초 들이쉬고 6초 내쉬기');if(document.body.innerText.includes('수축'))throw new Error('contraction text outside a hold')",
    "full": false
   },
   {
    "name": "prep-live",
    "path": "/breath/types",
-   "setup": "await __startTable('prep');await __expect('준비 호흡만 · 1 / 1회차');__skip(180);await __wait(800);await __expect('준비 호흡 3:00')",
+   "setup": "await __startTable('prep');await __expect('준비 호흡만 · 1 / 1회차');if(document.body.innerText.includes('수축'))throw new Error('contraction text outside a hold');__skip(180);await __wait(800);await __expect('준비 호흡 3:00')",
    "full": false
   },
   {
