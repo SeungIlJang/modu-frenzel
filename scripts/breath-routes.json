@@ -95,8 +95,8 @@
   {
    "name": "max-intro",
    "path": "/breath/max",
-   "setup": "await __expect('하루에 여러 번 재지 마세요');await __expect('준비 호흡 2:00');await __expect('몰아쉬지 마세요. ')",
-   "full": false
+   "setup": "await __expect('하루에 여러 번 재지 마세요');await __expect('준비 호흡 2:00');await __expect('몰아쉬지 마세요. ');await __expect('모두 2:00');await __expect('이완 호흡');await __expect('1:30');await __expect('이완완료를 눌러');await __expect('최종 호흡');await __expect('5초씩 천천히 3번');await __expect('준비완료를 눌러')",
+   "full": true
   },
   {
    "name": "max-prep",
