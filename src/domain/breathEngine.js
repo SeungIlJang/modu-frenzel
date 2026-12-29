@@ -11,14 +11,20 @@ const sec = s => Math.round(s * 1000)
 /**
  * Turns a plan into ordered segments [{phase, round, ms}] where ms === null means "open-ended" (ends when the user ends it).
  * plan: {kind:'co2'|'o2', rounds:[{restSeconds,holdSeconds}]} | {kind:'max'} | {kind:'prep'}
- * Table rounds: round 1 has no hold before it, so it is a short prep only (its rest time is not used); later rounds are recovery + rest + prep; the session ends with recovery.
+ * Table rounds: round 1 has no hold before it, so it is the first prep only (relax + final breaths; its rest time is not used); later rounds are recovery + rest + prep; the session ends with recovery.
  */
 export function buildSegments(plan, rules) {
   const { recoverySeconds, prepSeconds } = rules.phases
   if (plan.kind === 'prep') return [{ phase: 'prep', round: 1, ms: sec(rules.prep.seconds) }]
+  // Before the first hold: easy slow breathing (style 'relax'), then a few deep breaths (style 'final') that end on
+  // an inhale. The user may end either stretch early (skipPrep).
+  const firstPrep = round => [
+    { phase: 'prep', round, ms: sec(rules.phases.firstRelaxSeconds), style: 'relax' },
+    { phase: 'prep', round, ms: sec(rules.phases.firstFinalSeconds), style: 'final' },
+  ]
   if (plan.kind === 'max') {
     return [
-      { phase: 'prep', round: 1, ms: sec(rules.max.prepSeconds) },
+      ...firstPrep(1),
       { phase: 'hold', round: 1, ms: null },
       { phase: 'recovery', round: 1, ms: sec(rules.max.recoverySeconds) },
     ]
@@ -27,7 +33,7 @@ export function buildSegments(plan, rules) {
   plan.rounds.forEach((r, i) => {
     const round = i + 1
     if (i === 0) {
-      out.push({ phase: 'prep', round, ms: sec(Math.min(r.restSeconds, rules.phases.firstPrepSeconds)) })
+      out.push(...firstPrep(round))
     } else {
       out.push({ phase: 'recovery', round: round - 1, ms: sec(recoverySeconds) })
       const rest = r.restSeconds - recoverySeconds - prepSeconds
@@ -48,7 +54,7 @@ export function plannedSeconds(segments) {
 /**
  * Cue points relative to the start of the segment list: [{atMs, cue, round}].
  * Stops at the first open-ended segment because later times are not known yet.
- * Cue ids: prep, inhale/exhale (the slow beat during prep), rest, hold-start, breathe (hold ended), recovery, count-3..1, before-hold-10, left-60/30/10, finish.
+ * Cue ids: prep, inhale/exhale (the slow beat during prep), final-breath and inhale-deep/exhale-deep (the deep breaths just before the first hold), rest, hold-start, breathe (hold ended), recovery, count-3..1, before-hold-10, left-60/30/10, finish.
  */
 export function cuePoints(segments, rules, fromIndex = 0, startMs = 0) {
   const cues = []
@@ -58,7 +64,7 @@ export function cuePoints(segments, rules, fromIndex = 0, startMs = 0) {
     const prev = segments[i - 1]
     if (s.phase === 'hold') cues.push({ atMs: t, cue: 'hold-start', round: s.round })
     else if (s.phase === 'recovery') cues.push({ atMs: t, cue: prev?.phase === 'hold' ? 'breathe' : 'recovery', round: s.round })
-    else cues.push({ atMs: t, cue: s.phase, round: s.round })
+    else cues.push({ atMs: t, cue: s.style === 'final' ? 'final-breath' : s.phase, round: s.round })
     if (s.ms === null) return cues
     const end = t + s.ms
     const next = segments[i + 1]
@@ -68,7 +74,8 @@ export function cuePoints(segments, rules, fromIndex = 0, startMs = 0) {
     }
     if (s.phase === 'prep') {
       // The beat gives way to a cue already due at that moment, so two voices never speak at once.
-      for (const p of paceCues(s.ms, rules.pace)) if (!cues.some(c => c.atMs === t + p.atMs)) cues.push({ atMs: t + p.atMs, cue: p.cue, round: s.round })
+      const beat = s.style === 'final' ? paceCues(s.ms, rules.phases.finalPace, 5000, { inhale: 'inhale-deep', exhale: 'exhale-deep' }) : paceCues(s.ms, rules.pace)
+      for (const p of beat) if (!cues.some(c => c.atMs === t + p.atMs)) cues.push({ atMs: t + p.atMs, cue: p.cue, round: s.round })
     }
     if (s.phase === 'hold') {
       for (const left of rules.alerts.holdLeftSeconds) if (sec(left) < s.ms) cues.push({ atMs: end - sec(left), cue: `left-${left}`, round: s.round })
@@ -96,7 +103,7 @@ export function createBreathEngine({ kind, segments, rules, now = () => Date.now
   const interruptions = []
   const holdEnds = {} // segment index → 'planned' | 'user' | 'interrupted' | 'stopped'
   // A saved state (exportState) continues an unfinished session after the app was closed.
-  if (restore) {
+  if (restore && restore.durations?.length === segments.length) { // a session saved by a build with other segments starts over
     restore.durations.forEach((d, i) => { durations[i] = d })
     ;({ status, accumulated, resumedAt, startedAt, endedAt } = restore)
     contractions.push(...restore.contractions)
@@ -156,6 +163,20 @@ export function createBreathEngine({ kind, segments, rules, now = () => Date.now
       startedAt = resumedAt = now()
       status = 'running'
       return true
+    },
+    /**
+     * User ends the first prep early ("이완완료" → final breaths, "준비완료" → the hold). Returns the cue that opens
+     * what comes next, or null when there is nothing to skip.
+     */
+    skipPrep() {
+      settle()
+      if (status !== 'running') return null
+      const pos = locate(activeMs())
+      const seg = segments[pos.index]
+      if (!seg || (seg.style !== 'relax' && seg.style !== 'final')) return null
+      durations[pos.index] = pos.elapsed
+      const next = segments[pos.index + 1]
+      return next?.style === 'final' ? 'final-breath' : next?.phase === 'hold' ? 'hold-start' : next?.phase ?? 'finish'
     },
     /** User ends an open-ended hold (max measurement) or a planned hold early. The session keeps running. */
     endHold() {
@@ -225,11 +246,12 @@ export function createBreathEngine({ kind, segments, rules, now = () => Date.now
         kind,
         index: pos.index,
         phase: seg?.phase ?? null,
+        style: seg?.style ?? null,
         round: seg?.round ?? totalRounds,
         totalRounds,
         elapsedMs: seg ? pos.elapsed : 0,
         remainingMs: seg && dur !== null ? Math.max(0, dur - pos.elapsed) : null,
-        next: seg && nextIndex < segments.length ? { phase: segments[nextIndex].phase, round: segments[nextIndex].round, ms: durations[nextIndex] } : null,
+        next: seg && nextIndex < segments.length ? { phase: segments[nextIndex].phase, style: segments[nextIndex].style ?? null, round: segments[nextIndex].round, ms: durations[nextIndex] } : null,
         activeMs: at,
         contractions: contractions.slice(),
       }

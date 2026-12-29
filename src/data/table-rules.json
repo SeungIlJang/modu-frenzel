@@ -12,7 +12,10 @@
   "phases": {
     "recoverySeconds": 20,
     "prepSeconds": 30,
-    "firstPrepSeconds": 60,
+    "firstPrepSeconds": 120,
+    "firstRelaxSeconds": 90,
+    "firstFinalSeconds": 30,
+    "finalPace": { "inhaleSeconds": 5, "exhaleSeconds": 5 },
     "countdownSeconds": 3
   },
   "pace": {
@@ -44,7 +47,7 @@
   },
   "max": {
     "title": "최대 기록 재기",
-    "prepSeconds": 60,
+    "prepSeconds": 120,
     "recoverySeconds": 20,
     "minRecordSeconds": 10,
     "maxRecordSeconds": 900

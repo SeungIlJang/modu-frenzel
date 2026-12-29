@@ -7,7 +7,7 @@ import repeatRules from '../data/repeat-rules.json'
 import {format} from '../utils/format.js'
 const router=useRouter(),go=p=>router.push(p)
 // Numbers come from the rule files, so the guide cannot drift from what the screens do.
-const values={restAt:repeatRules.dailyRestAt,maxPrep:format(rules.max.prepSeconds),minMax:format(rules.limits.minMaxSecondsForTables),inhale:rules.pace.inhaleSeconds,exhale:rules.pace.exhaleSeconds}
+const values={relax:format(rules.phases.firstRelaxSeconds),final:format(rules.phases.firstFinalSeconds),restAt:repeatRules.dailyRestAt,maxPrep:format(rules.max.prepSeconds),minMax:format(rules.limits.minMaxSecondsForTables),inhale:rules.pace.inhaleSeconds,exhale:rules.pace.exhaleSeconds}
 const fill=t=>t.replace(/\{(\w+)\}/g,(m,k)=>values[k]??m)
 </script>
 <template>

@@ -1,7 +1,10 @@
 // Breath engine driven by a fake clock: transitions, pause, stop, screen off/on, contractions, results.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import rules from '../src/data/table-rules.json' with { type: 'json' }
+import real from '../src/data/table-rules.json' with { type: 'json' }
+
+// The timings below were written for a 60 s first prep; the split (relax, then final breaths) is kept, only shorter.
+const rules = { ...real, phases: { ...real.phases, firstPrepSeconds: 60, firstRelaxSeconds: 30, firstFinalSeconds: 30 }, max: { ...real.max, prepSeconds: 60 } }
 import { buildSegments, createBreathEngine, cuePoints, plannedSeconds } from '../src/domain/breathEngine.js'
 
 function clock(start = 1_000_000) {
@@ -20,9 +23,10 @@ function session(plan = PLAN) {
 
 test('segments: prep only before round 1, then recovery + rest + prep, ending with recovery', () => {
   const segs = buildSegments(PLAN, rules)
-  assert.deepEqual(segs.map(s => `${s.phase}${s.round}:${s.ms / 1000}`), ['prep1:60', 'hold1:20', 'recovery1:20', 'rest2:10', 'prep2:30', 'hold2:25', 'recovery2:20'])
+  assert.deepEqual(segs.map(s => `${s.phase}${s.round}:${s.ms / 1000}`), ['prep1:30', 'prep1:30', 'hold1:20', 'recovery1:20', 'rest2:10', 'prep2:30', 'hold2:25', 'recovery2:20'])
+  assert.deepEqual(segs.map(s => s.style ?? '-'), ['relax', 'final', '-', '-', '-', '-', '-', '-'], 'only the first prep has the relax and final stretches')
   assert.equal(plannedSeconds(segs), 185)
-  const round = segs.slice(2, 5).reduce((n, s) => n + s.ms, 0) / 1000
+  const round = segs.slice(3, 6).reduce((n, s) => n + s.ms, 0) / 1000
   assert.equal(round, 60, 'recovery + rest + prep equals the round rest time')
 })
 
@@ -38,7 +42,7 @@ test('transitions follow the clock, and remaining time counts down', () => {
   assert.equal(s.phase, 'hold')
   assert.equal(s.round, 1)
   assert.equal(s.remainingMs, 20000)
-  assert.deepEqual(s.next, { phase: 'recovery', round: 1, ms: 20000 })
+  assert.deepEqual(s.next, { phase: 'recovery', style: null, round: 1, ms: 20000 })
   c.advance(20)
   assert.equal(e.snapshot().phase, 'recovery')
   c.advance(30)
@@ -78,7 +82,7 @@ test('pausing outside a hold pauses in place and time does not move while paused
   let s = e.snapshot()
   assert.equal(s.status, 'paused')
   assert.equal(s.phase, 'prep')
-  assert.equal(s.remainingMs, 50000)
+  assert.equal(s.remainingMs, 20000, '10 s into the 30 s relax stretch')
   e.resume()
   c.advance(50)
   assert.equal(e.snapshot().phase, 'hold')
@@ -173,7 +177,7 @@ test('max measurement: the hold is open-ended and ends when the user ends it', (
 test('cue points: countdown and alerts before and during holds, finish at the end', () => {
   const segs = buildSegments({ kind: 'co2', rounds: [{ restSeconds: 60, holdSeconds: 70 }] }, rules)
   const cues = cuePoints(segs, rules).map(c => `${c.atMs / 1000}:${c.cue}`)
-  assert.deepEqual(cues, ['0:prep', '6:inhale', '10:exhale', '16:inhale', '20:exhale', '26:inhale', '30:exhale', '36:inhale', '40:exhale', '46:inhale', '50:before-hold-10', '56:inhale', '57:count-3', '58:count-2', '59:count-1', '60:hold-start', '70:left-60', '100:left-30', '120:left-10', '130:breathe', '150:finish'])
+  assert.deepEqual(cues, ['0:prep', '6:inhale', '10:exhale', '16:inhale', '20:exhale', '26:inhale', '30:final-breath', '35:inhale-deep', '40:exhale-deep', '45:inhale-deep', '50:before-hold-10', '55:inhale-deep', '57:count-3', '58:count-2', '59:count-1', '60:hold-start', '70:left-60', '100:left-30', '120:left-10', '130:breathe', '150:finish'])
   assert.ok(!cuePoints(buildSegments({ kind: 'co2', rounds: [{ restSeconds: 60, holdSeconds: 20 }] }, rules), rules).some(c => c.cue === 'left-60' || c.cue === 'left-30'))
 })
 
@@ -213,8 +217,60 @@ test('exported state restores the same session, and a closed app counts as an in
   assert.ok(res.interruptions.some(i => i.reason === 'closed'))
 })
 
-test('round 1 of a table is a short prep, never the full rest time', () => {
+test('round 1 of a table is the first prep, never the full rest time', () => {
   const segs = buildSegments({ kind: 'co2', rounds: [{ restSeconds: 120, holdSeconds: 60 }, { restSeconds: 105, holdSeconds: 60 }] }, rules)
-  assert.deepEqual(segs.slice(0, 2).map(s => `${s.phase}${s.round}:${s.ms / 1000}`), [`prep1:${rules.phases.firstPrepSeconds}`, 'hold1:60'])
-  assert.equal(segs.slice(2, 5).reduce((n, s) => n + s.ms, 0) / 1000, 105, 'later rounds keep their full rest')
+  assert.deepEqual(segs.slice(0, 3).map(s => `${s.phase}${s.round}:${s.ms / 1000}`), ['prep1:30', 'prep1:30', 'hold1:60'])
+  assert.equal(segs.slice(3, 6).reduce((n, s) => n + s.ms, 0) / 1000, 105, 'later rounds keep their full rest')
+})
+
+test('the first prep is 1:30 of easy breathing and 30 s of deep breaths, for tables and the max measurement', () => {
+  const { firstRelaxSeconds, firstFinalSeconds, firstPrepSeconds, finalPace } = real.phases
+  assert.deepEqual([firstRelaxSeconds, firstFinalSeconds, firstPrepSeconds, real.max.prepSeconds], [90, 30, 120, 120])
+  assert.ok(finalPace.inhaleSeconds >= 4 && finalPace.exhaleSeconds >= 4, 'deep but never fast')
+  assert.equal(firstFinalSeconds / (finalPace.inhaleSeconds + finalPace.exhaleSeconds), 3, 'three deep breaths')
+  for (const plan of [{ kind: 'max' }, { kind: 'co2', rounds: [{ restSeconds: 120, holdSeconds: 60 }] }]) {
+    const segs = buildSegments(plan, real)
+    assert.deepEqual(segs.slice(0, 3).map(s => [s.phase, s.style ?? null, s.ms]), [['prep', 'relax', 90000], ['prep', 'final', 30000], ['hold', null, plan.kind === 'max' ? null : 60000]])
+  }
+  assert.deepEqual(buildSegments({ kind: 'prep' }, real), [{ phase: 'prep', round: 1, ms: 180000 }], 'prep only stays 3:00 of easy breathing')
+})
+
+test('"이완완료" moves on to the final breaths and "준비완료" starts the hold at once', () => {
+  const c = clock()
+  const e = createBreathEngine({ kind: 'max', segments: buildSegments({ kind: 'max' }, real), rules: real, now: c.now })
+  assert.equal(e.skipPrep(), null, 'nothing to skip before the start')
+  e.start()
+  c.advance(20)
+  assert.equal(e.snapshot().style, 'relax')
+  assert.equal(e.skipPrep(), 'final-breath')
+  let s = e.snapshot()
+  assert.deepEqual([s.phase, s.style, s.remainingMs], ['prep', 'final', 30000])
+  // The schedule follows: deep breaths count back from the new start of the hold.
+  assert.deepEqual(e.schedule().sort((a, b) => a.at - b.at).slice(0, 3).map(x => [x.at - c.t, x.cue]), [[0, 'final-breath'], [5000, 'inhale-deep'], [10000, 'exhale-deep']])
+  c.advance(12)
+  assert.equal(e.skipPrep(), 'hold-start')
+  s = e.snapshot()
+  assert.deepEqual([s.phase, s.elapsedMs], ['hold', 0])
+  assert.equal(e.skipPrep(), null, 'a hold is ended with endHold, never skipped')
+  c.advance(40)
+  e.endHold()
+  assert.equal(e.result().holds[0].heldSeconds, 40, 'the record counts from the moment the hold began')
+})
+
+test('skipping is only for the first prep, and a paused session does not skip', () => {
+  const { c, e } = session()
+  e.start()
+  e.pause()
+  assert.equal(e.skipPrep(), null)
+  e.resume()
+  c.advance(60 + 20 + 20 + 10 + 5) // into the 30 s prep before round 2
+  assert.deepEqual([e.snapshot().phase, e.snapshot().round, e.snapshot().style], ['prep', 2, null])
+  assert.equal(e.skipPrep(), null)
+})
+
+test('a session saved with other segments is not restored onto the new ones', () => {
+  const c = clock()
+  const old = { status: 'paused', accumulated: 5000, resumedAt: null, startedAt: 1, endedAt: null, durations: [60000, null, 20000], contractions: [], interruptions: [], holdEnds: {} }
+  const e = createBreathEngine({ kind: 'max', segments: buildSegments({ kind: 'max' }, real), rules: real, now: c.now, restore: old })
+  assert.equal(e.snapshot().status, 'ready')
 })

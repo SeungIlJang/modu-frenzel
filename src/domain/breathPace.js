@@ -12,13 +12,13 @@ export function paceAt(remainingMs, pace) {
 }
 
 /** Beat changes inside a segment of this length: [{atMs, cue}] from its start. Nothing in the first seconds, while the opening cue is still speaking. */
-export function paceCues(ms, pace, quietMs = 5000) {
+export function paceCues(ms, pace, quietMs = 5000, names = { inhale: 'inhale', exhale: 'exhale' }) {
   const inhale = pace.inhaleSeconds * 1000
   const cycle = inhale + pace.exhaleSeconds * 1000
   const out = []
   for (let left = 0; left <= ms; left += cycle) {
-    if (left > 0) out.push({ atMs: ms - left, cue: 'exhale' })
-    out.push({ atMs: ms - left - inhale, cue: 'inhale' })
+    if (left > 0) out.push({ atMs: ms - left, cue: names.exhale })
+    out.push({ atMs: ms - left - inhale, cue: names.inhale })
   }
   return out.filter(c => c.atMs >= quietMs).sort((a, b) => a.atMs - b.atMs)
 }

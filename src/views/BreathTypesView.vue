@@ -8,7 +8,7 @@ import {format} from '../utils/format.js'
 import info from '../data/breath-types.json'
 const router=useRouter(),go=p=>router.push(p)
 const pct=n=>Math.round(n*100)
-const values={maxPrep:format(rules.max.prepSeconds),co2Rounds:rules.co2.rounds,co2Hold:pct(rules.co2.holdRatio),o2Rounds:rules.o2.rounds,o2Start:pct(rules.o2.holdStartRatio),o2End:pct(rules.o2.holdEndRatio),prep:format(rules.prep.seconds),inhale:rules.pace.inhaleSeconds,exhale:rules.pace.exhaleSeconds}
+const values={maxPrep:format(rules.max.prepSeconds),co2Rounds:rules.co2.rounds,co2Hold:pct(rules.co2.holdRatio),o2Rounds:rules.o2.rounds,o2Start:pct(rules.o2.holdStartRatio),o2End:pct(rules.o2.holdEndRatio),prep:format(rules.prep.seconds),relax:format(rules.phases.firstRelaxSeconds),final:format(rules.phases.firstFinalSeconds),inhale:rules.pace.inhaleSeconds,exhale:rules.pace.exhaleSeconds}
 const fill=t=>t.replace(/\{(\w+)\}/g,(_,k)=>values[k])
 const opened=ref(null)
 const needsMax=id=>(id==='co2'||id==='o2')&&!maxRecord.value

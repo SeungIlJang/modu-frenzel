@@ -106,6 +106,17 @@ export function useBreathSession(plan, rules, { onEnd, persist, restore } = {}) 
         keep(true)
       }
     },
+    /** "이완완료" / "준비완료": ends the current stretch of the first prep and says what starts now. */
+    skip() {
+      const cue = engine.skipPrep()
+      if (!cue) return
+      lastTouch = Date.now()
+      guide.cueNow(cue)
+      // The opening cue was just played; only what lies ahead goes back on the schedule.
+      guide.update(engine.schedule().filter(c => c.at > Date.now() + 50))
+      refresh()
+      keep(true)
+    },
     endHold() {
       if (engine.endHold()) {
         guide.cueNow('breathe')

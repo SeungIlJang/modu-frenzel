@@ -3,8 +3,11 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import catalog from '../src/data/guide-cues.json' with { type: 'json' }
-import rules from '../src/data/table-rules.json' with { type: 'json' }
+import real from '../src/data/table-rules.json' with { type: 'json' }
 import { cueOutput, screenMode, inHold } from '../src/domain/guideCues.js'
+
+// The timings below were written for a 60 s first prep; the split (relax, then final breaths) is kept, only shorter.
+const rules = { ...real, phases: { ...real.phases, firstPrepSeconds: 60, firstRelaxSeconds: 30, firstFinalSeconds: 30 }, max: { ...real.max, prepSeconds: 60 } }
 import { buildSegments, cuePoints, createBreathEngine } from '../src/domain/breathEngine.js'
 
 const all = { voice: true, sound: true, vibrate: true, ambient: true, screen: 'auto' }

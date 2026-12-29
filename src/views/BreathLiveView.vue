@@ -17,4 +17,4 @@ const session=table&&useBreathSession(table,rules,{persist,restore:saved,onEnd(r
 const state=computed(()=>session&&{...displayState(session.snap.value,table.title),dim:session.dim.value})
 onMounted(()=>{if(!session)router.replace('/breath/table/'+kind);else session.start()})
 </script>
-<template><BreathDisplay v-if="state" :state="state" @touch="session.touch()" @contraction="session.contraction()" @stop="session.stop()" @pause="session.pause()" @resume="session.resume()"/></template>
+<template><BreathDisplay v-if="state" :state="state" @touch="session.touch()" @contraction="session.contraction()" @stop="session.stop()" @pause="session.pause()" @resume="session.resume()" @skip="session.skip()"/></template>

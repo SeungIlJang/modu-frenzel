@@ -19,10 +19,10 @@
 | 멈춘 세션 | `{kind,plan,title,engine,savedAt}` | `data.breath.active` |
 | 숨참기 표 규칙 | 키와 뜻은 `docs/TABLE_RULES.md` | `src/data/table-rules.json` |
 | 숨참기 표 | `{kind,title,maxSeconds,rounds:[{restSeconds,holdSeconds}],edited}` | `tableFor(kind)` (`src/stores/breath.js`) |
-| 숨참기 구간 | `[{phase(prep/rest/hold/recovery),round,ms(null=끝 열림)}]` | `buildSegments()` (`src/domain/breathEngine.js`) |
-| 엔진 현재 위치 | `{status(ready/running/paused/finished/stopped),kind,index,phase,round,totalRounds,elapsedMs,remainingMs(null=끝 열림),next:{phase,round,ms}?,activeMs,contractions[]}` | `engine.snapshot()` |
+| 숨참기 구간 | `[{phase(prep/rest/hold/recovery),round,ms(null=끝 열림),style('relax'=첫 준비의 이완 호흡/'final'=최종 호흡)?}]` | `buildSegments()` (`src/domain/breathEngine.js`) |
+| 엔진 현재 위치 | `{status(ready/running/paused/finished/stopped),kind,index,phase,style('relax'/'final'/null),round,totalRounds,elapsedMs,remainingMs(null=끝 열림),next:{phase,style,round,ms}?,activeMs,contractions[]}` | `engine.snapshot()` |
 | 안내 시각표 | `[{at(ms 시각),cue,round}]` | `engine.schedule()` |
-| 숨참기 표시 상태 | `{title?,phase,remainingSeconds,round,totalRounds,next,contractions[],paused,holding,pace({step:inhale/exhale,seconds}, 준비 호흡 중이 아니면 null),hint,dim}` | `displayState()` (`src/utils/breath.js`) |
+| 숨참기 표시 상태 | `{title?,phase,remainingSeconds,round,totalRounds,next,contractions[],paused,holding,pace({step:inhale/exhale,seconds,deep?}, 준비 호흡 중이 아니면 null),skip('이완완료'/'준비완료'/null),hint,dim}` | `displayState()` (`src/utils/breath.js`) |
 | 반복 연습 기록 | `{date(YYYY-MM-DD),count,posture('sit'/'lie'),tempo('verySlow'/'slow'/'normal'/'fast'/'veryFast'/'fastest'),mode('auto'/'tap')}` | `repeatLog` (`src/stores/frenzel.js`). |
 | 숨참기 결과 | `{kind,totalRounds,completedRounds,stoppedEarly,status,holds:[{round,plannedSeconds(null=최대 기록),heldSeconds,ended(planned/user/interrupted/stopped/null)}],contractions:[{round,elapsedSeconds}],interruptions:[{reason,phase,round,atMs}],startedAt,endedAt}` | `engine.result()`. |
 | 최대 기록 | `{seconds,date(YYYY-MM-DD),measured}` (`measured:false`는 직접 넣은 기록) | `maxRecord` (`src/stores/breath.js`). |
